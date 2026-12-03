@@ -1,0 +1,62 @@
+# 관리자 페이지(/admin) 설정
+# ▼ 아래 repo 를 본인 GitHub 아이디/저장소 이름으로 바꿔주세요. 예) repo: miwdesign/portfolio
+backend:
+  name: github
+  repo: YOUR-GITHUB-ID/YOUR-REPO-NAME
+  branch: main
+
+locale: ko
+
+# 업로드한 이미지·영상이 저장되는 곳
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: site
+    label: 사이트 내용
+    editor:
+      preview: false
+    files:
+      - name: projects
+        label: 프로젝트 (Works)
+        file: content/projects.json
+        fields:
+          - label: 프로젝트 목록
+            label_singular: 프로젝트
+            name: projects
+            widget: list
+            summary: "{{fields.name}} · {{fields.type}} · {{fields.year}}"
+            hint: 위에 있는 프로젝트가 사이트에서도 먼저 보입니다. 끌어서 순서를 바꿀 수 있어요.
+            fields:
+              - { label: 프로젝트 이름, name: name, widget: string }
+              - label: 분류
+                name: type
+                widget: select
+                options: [Branding, Art Direction, Contents, Video]
+                hint: 분류를 더 추가하려면 admin/config.yml 의 options 에 이름을 넣으세요.
+              - { label: 연도, name: year, widget: string, default: "2026" }
+              - label: 대표 이미지 또는 영상
+                name: cover
+                widget: file
+                hint: 목록 카드, 메인 페이지 미리보기, 상세 페이지 큰 이미지에 쓰입니다. jpg·png·webp·mp4 가능
+              - { label: 클라이언트, name: client, widget: string, required: false }
+              - { label: 역할, name: role, widget: string, required: false }
+              - label: About Project (소개)
+                name: about
+                widget: text
+                required: false
+                hint: 빈 줄을 넣으면 문단이 나뉩니다.
+              - label: Problems (문제)
+                name: problems
+                widget: text
+                required: false
+              - label: Solutions (해결)
+                name: solutions
+                widget: text
+                required: false
+              - label: 갤러리 이미지
+                name: gallery
+                widget: list
+                required: false
+                hint: 상세 페이지 가운데 2열로 보입니다. 짝수 개(2, 4, 6…)가 보기 좋아요.
+                field: { label: 이미지 또는 영상, name: image, widget: file }
