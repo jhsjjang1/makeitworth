@@ -2,7 +2,7 @@
 # ▼ 아래 repo 를 본인 GitHub 아이디/저장소 이름으로 바꿔주세요. 예) repo: miwdesign/portfolio
 backend:
   name: github
-  repo: jhsjjang1/makeitworth
+  repo: YOUR-GITHUB-ID/YOUR-REPO-NAME
   branch: main
 
 locale: ko
@@ -55,7 +55,7 @@ collections:
                     summary: "영상 · {{fields.src}}"
                     fields:
                       - { label: 영상 파일, name: src, widget: file, hint: "mp4 권장 (소리 없이 자동 반복 재생됩니다). 50MB 이하로 줄여서 올려주세요." }
-              - { label: 클라이언트, name: client, widget: string, required: false }
+              - { label: 클라이언트, name: client, widget: string, required: false, hint: "이름 또는 SNS 주소. 주소(https://... 또는 instagram.com/...)를 넣으면 누르면 이동하는 링크가 됩니다." }
               - { label: 역할, name: role, widget: string, required: false }
               - label: About Project (소개)
                 name: about
@@ -96,3 +96,35 @@ collections:
                     summary: "링크 · {{fields.url}}"
                     fields:
                       - { label: 영상 주소, name: url, widget: string, hint: "예) https://www.youtube.com/watch?v=… 또는 https://vimeo.com/…" }
+      - name: contact
+        label: Contact 페이지
+        file: content/contact.json
+        fields:
+          - { label: 큰 제목, name: title, widget: string, default: Contact, hint: "화면에는 대문자로 보입니다." }
+          - { label: 오른쪽 소개 문구, name: intro, widget: text }
+          - label: 문의 양식 글자
+            name: form
+            widget: object
+            collapsed: true
+            hint: 양식 칸 안의 안내 글자와 버튼 이름입니다.
+            fields:
+              - { label: 이름 칸, name: name, widget: string, default: Your Name }
+              - { label: 이메일 칸, name: email, widget: string, default: Your Email }
+              - { label: 메시지 칸, name: message, widget: string, default: Your Message }
+              - { label: 버튼, name: button, widget: string, default: Submit }
+              - { label: 보낸 뒤 안내 문구, name: success, widget: string, default: "Thank you! Your message has been sent." }
+          - { label: 아래 영역 왼쪽 제목, name: section_label, widget: string, default: Stay close to us }
+          - { label: SNS 제목, name: socials_label, widget: string, default: Socials }
+          - label: SNS 링크
+            label_singular: SNS 링크
+            name: socials
+            widget: list
+            required: false
+            summary: "{{fields.name}} · {{fields.url}}"
+            hint: 위에 있는 것부터 보입니다. 끌어서 순서를 바꿀 수 있어요.
+            fields:
+              - { label: 이름, name: name, widget: string, hint: "예) Instagram" }
+              - { label: 주소, name: url, widget: string, hint: "예) https://www.instagram.com/내아이디" }
+          - { label: 연락처 제목, name: touch_label, widget: string, default: Get in touch }
+          - { label: 이메일, name: email, widget: string, hint: "Contact 페이지와 사이트 곳곳(메인 아래, 하단)의 이메일 주소가 모두 이걸로 바뀝니다." }
+          - { label: 전화번호, name: phone, widget: string, required: false, hint: "비워 두면 보이지 않습니다." }
