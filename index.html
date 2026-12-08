@@ -290,11 +290,12 @@ html, body { margin: 0; background: #fff; }
 #works .d-gallery > .fixed { display: block; aspect-ratio: var(--r); overflow: hidden; background: #f3f3f3; }
 #works .d-gallery > .fixed > img, #works .d-gallery > .fixed > video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 #works .d-gallery > .empty { aspect-ratio: 603 / 490; overflow: hidden; background: #f3f3f3; }
-#works .d-gallery > .ig { min-height: 200px; }
-#works .d-gallery > .ig > blockquote, #works .d-gallery > .ig > iframe { margin: 0 !important; width: 100% !important; max-width: 540px !important; }
+#works .d-gallery .ig-box { width: 100%; max-width: 540px; container-type: inline-size; background: #f3f3f3; }
+#works .d-gallery .ig-box iframe { display: block; width: 100%; height: 880px; height: calc(125cqw + 205px); border: 0; background: #fff; }
 #works .d-gallery + .d-block { margin-top: 120px; }
 #works .d-gallery > .wide { display: block; aspect-ratio: var(--r, 16 / 9); background: #f3f3f3; }
 #works .d-gallery > .wide iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#works .d-gallery > .wide.tall { justify-self: center; width: 100%; max-width: 540px; }
 #works .d-gallery .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 #works .parallax img, #works .parallax video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); will-change: transform; }
 #works .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgb(153, 153, 153); }
@@ -304,6 +305,10 @@ html, body { margin: 0; background: #fff; }
 #works #detail { --pad: 60px; }
 #works .intro h1 { font-size: 120px; line-height: 116px; }
 #works .foot-top { grid-template-columns: 1fr; row-gap: 60px; }
+}
+/* 태블릿: Instagram 은 한 줄에 3장이면 너무 좁아서 2장으로 */
+@media (min-width: 810px) and (max-width: 1199px) {
+#works .d-gallery > .ig.tall, #works .d-gallery > .ig.s-third { grid-column: span 3; }
 }
 @media (max-width: 809px) {
 #works .intro h1 { font-size: 64px; line-height: 64px; margin-top: 60px; white-space: normal; }
@@ -645,24 +650,43 @@ const normItem = it => {
   if (it.type === 'embed') return it.url ? { type: 'embed', url: it.url, ...opt } : null;
   const src = it.src || it.image || '';
   // 영상 칸에 YouTube · Vimeo · Instagram 주소를 넣은 경우도 링크 영상으로 처리
-  if (/^https?:\/\//i.test(src) && (embedSrc(src) || igLink(src))) return { type: 'embed', url: src, size: opt.size, ratio: '' };
+  if (/^https?:\/\//i.test(src) && parseEmbed(src)) return { type: 'embed', url: src, ...opt };
   return src ? { type: it.type === 'video' || (!it.type && isVideo(src)) ? 'video' : 'image', src, controls: !!it.controls, ...opt } : null;
 };
 const coverOf = p => normItem(Array.isArray(p.cover) ? p.cover[0] : p.cover) || { type: 'image', src: '' };
-// YouTube · Vimeo 주소를 재생기 주소로 바꾸기
 // Instagram 게시물·릴스 주소 → 정리된 주소 (아니면 '')
 const igLink = url => {
   const m = String(url || '').match(/instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/i);
   return m ? `https://www.instagram.com/${m[1].toLowerCase() === 'p' ? 'p' : m[1].toLowerCase() === 'tv' ? 'tv' : 'reel'}/${m[2]}/` : '';
 };
-const embedSrc = url => {
-  const u = String(url || '').trim();
-  let m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,})/);
-  if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`;
-  m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (m) return `https://player.vimeo.com/video/${m[1]}`;
-  return '';
+// "90", "1m30s", "1h2m3s" → 초
+const toSeconds = t => {
+  if (!t) return 0;
+  if (/^\d+$/.test(t)) return +t;
+  const m = String(t).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i);
+  return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
 };
+// 영상 링크 → { kind, src(재생기 주소), vertical(세로 영상 여부), link(원래 주소) } (모르는 주소면 null)
+const parseEmbed = url => {
+  const u = String(url || '').trim();
+  const ig = igLink(u);
+  if (ig) return { kind: 'instagram', src: ig + 'embed/', vertical: true, link: ig };
+  let m = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([\w-]{6,})/i);
+  if (m) {
+    const start = toSeconds((u.match(/[?&#](?:t|start)=([\dhms]+)/i) || [])[1]);
+    return {
+      kind: 'youtube', vertical: /\/shorts\//i.test(u), link: u,
+      src: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1${start ? '&start=' + start : ''}`,
+    };
+  }
+  m = u.match(/vimeo\.com\/(?:.*?\/)?(\d{5,})(?:\/([\da-f]{6,}))?/i);
+  if (m) {
+    const hash = m[2] || (u.match(/[?&]h=([\da-f]+)/i) || [])[1];
+    return { kind: 'vimeo', vertical: false, link: u, src: `https://player.vimeo.com/video/${m[1]}?dnt=1${hash ? '&h=' + hash : ''}` };
+  }
+  return null;
+};
+const EMBED_NAME = { instagram: 'Instagram 릴스', youtube: 'YouTube 영상', vimeo: 'Vimeo 영상' };
 // 관리자에서 고른 크기(size)·비율(ratio)
 const SIZES = ['third', 'half', 'full'];
 const sizeClass = (it, auto) => SIZES.includes(it.size) ? 's-' + it.size : auto;
@@ -670,12 +694,14 @@ const ratioOf = it => /^\d+\/\d+$/.test(it.ratio || '') ? it.ratio.replace('/', 
 const galleryCell = it => {
   if (!it) return `<div class="empty reveal"><span class="ph">이미지를 넣어주세요</span></div>`;
   if (it.type === 'embed') {
-    const ig = igLink(it.url);
-    if (ig) return `<div class="ig ${sizeClass(it, 'tall')} reveal"><blockquote class="instagram-media" data-instgrm-permalink="${esc(ig)}" data-instgrm-version="14"><a href="${esc(ig)}" target="_blank" rel="noopener">Instagram에서 보기</a></blockquote></div>`;
-    const src = embedSrc(it.url);
-    return src
-      ? `<div class="wide ${sizeClass(it, 's-full')} reveal"${ratioOf(it) ? ` style="--r:${ratioOf(it)}"` : ''}><iframe src="${esc(src)}" title="video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
-      : `<div class="wide s-full reveal"><span class="ph">영상 주소를 확인해주세요 (YouTube · Vimeo · Instagram)</span></div>`;
+    const e = parseEmbed(it.url);
+    if (!e) return `<div class="wide s-full reveal"><span class="ph">영상 주소를 확인해주세요 (YouTube · Vimeo · Instagram)</span></div>`;
+    // Instagram: 공식 embed 화면을 iframe 으로 넣고, 높이는 Instagram 이 알려주는 값에 맞춤 (아래 message 처리)
+    if (e.kind === 'instagram') return `<div class="ig ${sizeClass(it, 'tall')} reveal"><div class="ig-box"><iframe class="ig-frame" src="${esc(e.src)}" title="${EMBED_NAME.instagram}" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write; web-share"></iframe></div></div>`;
+    // YouTube · Vimeo: 비율 상자 안에 재생기를 꽉 채움. 쇼츠(세로)는 기본 비율(16:9)이면 9:16 세로로 바꿔서 보여줌
+    const ratio = e.vertical && (!it.ratio || it.ratio === '16/9') ? '9 / 16' : ratioOf(it);
+    const auto = e.vertical ? 'tall' : 's-full';
+    return `<div class="wide ${sizeClass(it, auto)} reveal"${ratio ? ` style="--r:${ratio}"` : ''}><iframe src="${esc(e.src)}" title="${EMBED_NAME[e.kind]}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>`;
   }
   const r = ratioOf(it);
   return `<div class="${sizeClass(it, 'auto')}${r ? ' fixed' : ''} reveal"${r ? ` style="--r:${r}"` : ''}>${mediaTag(it.src, it.type, it.type === 'video' && it.controls)}</div>`;
@@ -817,7 +843,6 @@ function renderDetail(slug) {
     </section>` : ''}`;
   observe(detail);
   parallax();
-  loadInstagram(detail);
   markTall(detail);
   return true;
 }
@@ -836,16 +861,15 @@ function markTall(root) {
   });
 }
 
-// Instagram 릴스·게시물 넣기 (Instagram 공식 embed.js 가 영상 비율에 맞춰 크기를 잡아줌)
-function loadInstagram(root) {
-  if (!root.querySelector('.instagram-media')) return;
-  if (window.instgrm) return window.instgrm.Embeds.process();
-  if (document.getElementById('ig-embed')) return;
-  const sc = document.createElement('script');
-  sc.id = 'ig-embed'; sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
-  sc.onload = () => window.instgrm && window.instgrm.Embeds.process();
-  document.body.appendChild(sc);
-}
+// Instagram embed 화면이 알려주는 실제 높이(MEASURE)에 맞춰 iframe 높이를 조절 (화면 폭이 바뀌어도 다시 알려줌)
+addEventListener('message', e => {
+  if (!/^https:\/\/(www\.)?instagram\.com$/.test(e.origin)) return;
+  let d = e.data;
+  if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { return; } }
+  const h = d && d.type === 'MEASURE' && d.details ? Math.round(+d.details.height) : 0;
+  if (!(h > 100 && h < 5000)) return;
+  document.querySelectorAll('#detail iframe.ig-frame').forEach(f => { if (f.contentWindow === e.source) f.style.height = h + 'px'; });
+});
 
 // 이미지가 스크롤에 따라 천천히 움직이는 효과
 function parallax() {
