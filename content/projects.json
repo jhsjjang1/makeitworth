@@ -89,13 +89,27 @@
       "name": "looup",
       "client": "https://www.instagram.com/looup_official/reels/",
       "about": "",
-      "gallery": [],
+      "gallery": [
+        {
+          "type": "video",
+          "controls": true,
+          "src": "https://www.instagram.com/reel/DgE1BIjpnrK/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        },
+        {
+          "type": "embed",
+          "url": "https://www.instagram.com/reel/DazpEPJjpMz/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        },
+        {
+          "type": "embed",
+          "url": "https://www.instagram.com/reel/DahgnFVAaHY/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        }
+      ],
       "problems": "",
       "role": "Video",
       "cover": [
         {
           "type": "image",
-          "src": "https://framerusercontent.com/images/YhHcxhRvDAU0IO5gjHNN5t0IDyU.jpg"
+          "src": "/images/uploads/데이앤나이트-오렌지·블랙-패키지.png"
         }
       ],
       "solutions": "",
