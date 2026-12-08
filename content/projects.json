@@ -96,12 +96,9 @@
           "src": "https://www.instagram.com/reel/DgE1BIjpnrK/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
         },
         {
-          "type": "embed",
-          "url": "https://www.instagram.com/reel/DazpEPJjpMz/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
-        },
-        {
-          "type": "embed",
-          "url": "https://www.instagram.com/reel/DahgnFVAaHY/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+          "type": "video",
+          "controls": true,
+          "src": "https://www.instagram.com/reel/Db7oY8vj9bC/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
         }
       ],
       "problems": "루업 제품은 낮에 섭취하는 ‘치어업’과 밤에 섭취하는 ‘드림업’으로 구성되어 있어요. 두 제품의 역할을 짧은 영상 안에서 명확히 전달하면서도, 패키지 이미지가 단순히 나열된 광고처럼 보이지 않게 만드는 것이 과제였습니다.",
