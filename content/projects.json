@@ -88,7 +88,7 @@
     {
       "name": "looup",
       "client": "https://www.instagram.com/looup_official/reels/",
-      "about": "",
+      "about": "루업의 제품을 소개하는 AI 기반 릴스 콘텐츠를 제작했습니다. 주황색과 블랙으로 나뉜 패키지 디자인을 중심으로 낮과 밤 제품의 차이를 시각적으로 보여주고, 짧은 영상 안에서 브랜드와 제품 특징이 쉽게 기억되도록 구성했습니다.",
       "gallery": [
         {
           "type": "video",
@@ -104,7 +104,7 @@
           "url": "https://www.instagram.com/reel/DahgnFVAaHY/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
         }
       ],
-      "problems": "",
+      "problems": "루업 제품은 낮에 섭취하는 ‘치어업’과 밤에 섭취하는 ‘드림업’으로 구성되어 있어요. 두 제품의 역할을 짧은 영상 안에서 명확히 전달하면서도, 패키지 이미지가 단순히 나열된 광고처럼 보이지 않게 만드는 것이 과제였습니다.",
       "role": "Video",
       "cover": [
         {
@@ -112,7 +112,7 @@
           "src": "/images/uploads/데이앤나이트-오렌지·블랙-패키지.png"
         }
       ],
-      "solutions": "",
+      "solutions": "제품의 주황색과 블랙 패키지를 영상의 주요 시각 요소로 활용하고, 낮과 밤의 대비를 중심으로 콘텐츠를 구성했습니다. AI를 활용해 제품 이미지를 영상 콘텐츠로 확장하고, 릴스에 적합한 짧고 직관적인 형식으로 브랜드 메시지를 전달했습니다.",
       "type": "Video",
       "year": "2025"
     }
