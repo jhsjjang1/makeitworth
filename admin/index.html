@@ -44,12 +44,15 @@
       var k = m[1].toLowerCase(); k = k === 'p' || k === 'tv' ? k : 'reel';
       return 'https://www.instagram.com/' + k + '/' + m[2] + '/';
     };
-    var embedSrc = function (url) {
+    // YouTube · Vimeo 주소 → { src, vertical } (사이트와 같은 규칙)
+    var videoEmbed = function (url) {
       var u = String(url || '').trim();
-      var m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,})/);
-      if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0';
-      m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-      return m ? 'https://player.vimeo.com/video/' + m[1] : '';
+      var m = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([\w-]{6,})/i);
+      if (m) return { src: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0&playsinline=1', vertical: /\/shorts\//i.test(u) };
+      m = u.match(/vimeo\.com\/(?:.*?\/)?(\d{5,})(?:\/([\da-f]{6,}))?/i);
+      if (!m) return null;
+      var hash = m[2] || (u.match(/[?&]h=([\da-f]+)/i) || [])[1];
+      return { src: 'https://player.vimeo.com/video/' + m[1] + '?dnt=1' + (hash ? '&h=' + hash : ''), vertical: false };
     };
     var SIZES = ['third', 'half', 'full'];
     var SIZE_NAME = { auto: '자동', third: '한 줄에 3장', half: '한 줄에 2장', full: '한 줄 전체' };
@@ -75,14 +78,16 @@
       var size = SIZES.indexOf(it.size) > -1 ? it.size : 'auto';
       var tag = function (kind) { return h('span', { className: 'tag' }, kind + ' · ' + SIZE_NAME[size]); };
       var src = it.src || it.url || '';
-      var link = it.type === 'embed' || /^https?:\/\//i.test(src) && (embedSrc(src) || igLink(src));
+      var link = it.type === 'embed' || /^https?:\/\//i.test(src) && (videoEmbed(src) || igLink(src));
       if (link) {
         var url = it.url || src, ig = igLink(url);
         if (ig) return h('div', { key: i, className: 'ig ' + (size === 'auto' ? 'tall' : 's-' + size) }, tag('Instagram'),
-          h('iframe', { src: ig + 'embed/', title: 'instagram', loading: 'lazy' }));
-        var e = embedSrc(url), r = ratioOf(it.ratio) || '16 / 9';
-        return h('div', { key: i, className: 'wide ' + (size === 'auto' ? 's-full' : 's-' + size), style: { aspectRatio: r } }, tag('영상 링크'),
-          e ? h('iframe', { src: e, title: 'video', allowFullScreen: true }) : h('div', { className: 'miss', style: { position: 'absolute', inset: 0, aspectRatio: 'auto' } }, '영상 주소를 확인해주세요'));
+          h('iframe', { src: ig + 'embed/', title: 'instagram', loading: 'lazy', scrolling: 'no' }));
+        var e = videoEmbed(url);
+        var r = e && e.vertical && (!it.ratio || it.ratio === '16/9') ? '9 / 16' : ratioOf(it.ratio) || '16 / 9';
+        var auto = e && e.vertical ? 'tall' : 's-full';
+        return h('div', { key: i, className: 'wide ' + (size === 'auto' ? auto : 's-' + size), style: { aspectRatio: r } }, tag('영상 링크'),
+          e ? h('iframe', { src: e.src, title: 'video', allowFullScreen: true, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' }) : h('div', { className: 'miss', style: { position: 'absolute', inset: 0, aspectRatio: 'auto' } }, '영상 주소를 확인해주세요'));
       }
       var video = it.type === 'video' || (!it.type && isVideo(src));
       var url2 = src ? asset(src) : '';
