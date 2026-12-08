@@ -2,7 +2,7 @@
 # ▼ 아래 repo 를 본인 GitHub 아이디/저장소 이름으로 바꿔주세요. 예) repo: miwdesign/portfolio
 backend:
   name: github
-  repo: jhsjjang1/makeitworth
+  repo: YOUR-GITHUB-ID/YOUR-REPO-NAME
   branch: main
 
 locale: ko
@@ -15,7 +15,7 @@ collections:
   - name: site
     label: 사이트 내용
     editor:
-      preview: false
+      preview: true
     files:
       - name: projects
         label: 프로젝트 (Works)
@@ -75,7 +75,7 @@ collections:
                 name: gallery
                 widget: list
                 required: false
-                hint: "상세 페이지 가운데에 보입니다. '추가'를 눌러 이미지 / 영상 파일 / 영상 링크 중에서 고르세요. 이미지와 영상 파일은 2열로, 영상 링크는 한 줄 전체로 크게 나옵니다."
+                hint: "상세 페이지 가운데에 보입니다. '추가'를 눌러 이미지 / 영상 파일 / 영상 링크 중에서 고르고, 항목마다 크기(한 줄에 3장·2장·전체)와 비율을 고를 수 있어요. 오른쪽 미리보기에서 사이트에 보일 모습을 바로 확인할 수 있어요."
                 types:
                   - label: 이미지
                     name: image
@@ -83,19 +83,91 @@ collections:
                     summary: "이미지 · {{fields.src}}"
                     fields:
                       - { label: 이미지 파일, name: src, widget: image, hint: "jpg · png · webp · gif" }
-                  - label: 영상 파일
+                      - label: 크기
+                        name: size
+                        widget: select
+                        default: auto
+                        required: false
+                        hint: "한 줄에 몇 장 놓을지 고릅니다. 같은 크기끼리 이어서 넣으면 줄이 깔끔하게 맞아요."
+                        options:
+                          - { label: "자동 (세로형은 한 줄에 3장, 가로형은 2장)", value: auto }
+                          - { label: "작게 · 한 줄에 3장", value: third }
+                          - { label: "중간 · 한 줄에 2장", value: half }
+                          - { label: "크게 · 한 줄 전체", value: full }
+                      - label: 비율
+                        name: ratio
+                        widget: select
+                        default: original
+                        required: false
+                        hint: "원본과 다른 비율을 고르면 가운데를 기준으로 잘라서 맞춥니다. 보통은 '원본 비율 그대로'를 두세요."
+                        options:
+                          - { label: "원본 비율 그대로 (자르지 않음)", value: original }
+                          - { label: "4:5 세로 (카드뉴스 1080×1350)", value: "4/5" }
+                          - { label: "1:1 정사각형 (1080×1080)", value: "1/1" }
+                          - { label: "9:16 세로 (릴스·쇼츠 1080×1920)", value: "9/16" }
+                          - { label: "3:4 세로", value: "3/4" }
+                          - { label: "4:3 가로", value: "4/3" }
+                          - { label: "16:9 가로 (1920×1080)", value: "16/9" }
+                  - label: 영상 파일 (mp4)
                     name: video
                     widget: object
                     summary: "영상 · {{fields.src}}"
                     fields:
-                      - { label: 영상 파일, name: src, widget: file, hint: "mp4 권장. 50MB 이하로 줄여서 올려주세요. 긴 영상은 아래 '영상 링크'를 쓰세요." }
+                      - { label: 영상 파일, name: src, widget: file, hint: "mp4 권장. 50MB 이하로 줄여서 올려주세요. Instagram·YouTube 주소는 여기 말고 아래 '영상 링크'를 쓰세요." }
                       - { label: 재생 버튼과 소리 켜기, name: controls, widget: boolean, default: false, required: false, hint: "끄면 소리 없이 자동 반복 재생, 켜면 재생 버튼을 눌러 소리와 함께 봅니다." }
-                  - label: 영상 링크 (YouTube · Vimeo)
+                      - label: 크기
+                        name: size
+                        widget: select
+                        default: auto
+                        required: false
+                        hint: "한 줄에 몇 장 놓을지 고릅니다. 같은 크기끼리 이어서 넣으면 줄이 깔끔하게 맞아요."
+                        options:
+                          - { label: "자동 (세로형은 한 줄에 3장, 가로형은 2장)", value: auto }
+                          - { label: "작게 · 한 줄에 3장", value: third }
+                          - { label: "중간 · 한 줄에 2장", value: half }
+                          - { label: "크게 · 한 줄 전체", value: full }
+                      - label: 비율
+                        name: ratio
+                        widget: select
+                        default: original
+                        required: false
+                        hint: "원본과 다른 비율을 고르면 가운데를 기준으로 잘라서 맞춥니다. 보통은 '원본 비율 그대로'를 두세요."
+                        options:
+                          - { label: "원본 비율 그대로 (자르지 않음)", value: original }
+                          - { label: "4:5 세로 (카드뉴스 1080×1350)", value: "4/5" }
+                          - { label: "1:1 정사각형 (1080×1080)", value: "1/1" }
+                          - { label: "9:16 세로 (릴스·쇼츠 1080×1920)", value: "9/16" }
+                          - { label: "3:4 세로", value: "3/4" }
+                          - { label: "4:3 가로", value: "4/3" }
+                          - { label: "16:9 가로 (1920×1080)", value: "16/9" }
+                  - label: 영상 링크 (Instagram · YouTube · Vimeo)
                     name: embed
                     widget: object
                     summary: "링크 · {{fields.url}}"
                     fields:
-                      - { label: 영상 주소, name: url, widget: string, hint: "예) https://www.youtube.com/watch?v=… 또는 https://vimeo.com/…" }
+                      - { label: 영상 주소, name: url, widget: string, hint: "예) https://www.instagram.com/reel/…, https://www.youtube.com/watch?v=…, https://vimeo.com/…" }
+                      - label: 크기
+                        name: size
+                        widget: select
+                        default: auto
+                        required: false
+                        hint: "자동: Instagram은 한 줄에 3장, YouTube·Vimeo는 한 줄 전체로 나옵니다."
+                        options:
+                          - { label: "자동 (세로형은 한 줄에 3장, 가로형은 2장)", value: auto }
+                          - { label: "작게 · 한 줄에 3장", value: third }
+                          - { label: "중간 · 한 줄에 2장", value: half }
+                          - { label: "크게 · 한 줄 전체", value: full }
+                      - label: 비율 (YouTube · Vimeo만)
+                        name: ratio
+                        widget: select
+                        default: "16/9"
+                        required: false
+                        hint: "Instagram은 Instagram이 정한 크기로 나와서 이 값을 쓰지 않습니다."
+                        options:
+                          - { label: "16:9 가로 (일반 영상)", value: "16/9" }
+                          - { label: "9:16 세로 (쇼츠)", value: "9/16" }
+                          - { label: "4:5 세로", value: "4/5" }
+                          - { label: "1:1 정사각형", value: "1/1" }
       - name: contact
         label: Contact 페이지
         file: content/contact.json

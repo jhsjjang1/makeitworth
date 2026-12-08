@@ -8,5 +8,114 @@
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+  // ===== 오른쪽 미리보기: 사이트 상세 페이지와 같은 배치로 이미지 · 영상을 보여줌 =====
+  (function () {
+    var h = window.h, createClass = window.createClass;
+
+    CMS.registerPreviewStyle([
+      'body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#09090b;background:#fff}',
+      '.pv{padding:24px}',
+      '.pv-note{font-size:12px;color:#888;margin:0 0 24px}',
+      '.pv-proj{margin:0 0 56px;padding-bottom:40px;border-bottom:1px solid #eee}',
+      '.pv-proj h2{font-size:28px;font-weight:600;margin:0 0 4px}',
+      '.pv-meta{font-size:13px;color:#888;margin:0 0 16px}',
+      '.pv-label{font-size:12px;font-weight:600;color:#555;margin:20px 0 8px}',
+      '.pv-cover{position:relative;aspect-ratio:1605/700;overflow:hidden;background:#f3f3f3}',
+      '.pv-cover img,.pv-cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
+      '.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:start}',
+      '.g>div{position:relative;min-width:0;grid-column:span 3;display:flex;justify-content:center}',
+      '.g>.tall,.g>.s-third{grid-column:span 2}.g>.s-half{grid-column:span 3}.g>.s-full{grid-column:1/-1}',
+      '.g>div>img,.g>div>video{display:block;width:auto;max-width:100%;height:auto}',
+      '.g>.tall>img,.g>.tall>video,.g>.s-third>img,.g>.s-third>video,.g>.s-half>img,.g>.s-half>video,.g>.s-full>img,.g>.s-full>video{width:100%}',
+      '.g>.fixed{display:block;overflow:hidden;background:#f3f3f3}',
+      '.g>.fixed>img,.g>.fixed>video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}',
+      '.g>.wide{display:block;background:#f3f3f3}',
+      '.g iframe{position:absolute;inset:0;width:100%;height:100%;border:0}',
+      '.g>.ig{display:block;aspect-ratio:540/880;background:#fafafa}',
+      '.tag{position:absolute;left:6px;top:6px;z-index:2;font-size:11px;line-height:1;padding:4px 6px;border-radius:4px;background:rgba(0,0,0,.65);color:#fff}',
+      '.miss{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;width:100%;background:#f3f3f3;color:#999;font-size:12px}'
+    ].join(''), { raw: true });
+
+    var isVideo = function (s) { return /\.(mp4|webm|mov)(\?|$)/i.test(s || ''); };
+    var igLink = function (url) {
+      var m = String(url || '').match(/instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/i);
+      if (!m) return '';
+      var k = m[1].toLowerCase(); k = k === 'p' || k === 'tv' ? k : 'reel';
+      return 'https://www.instagram.com/' + k + '/' + m[2] + '/';
+    };
+    var embedSrc = function (url) {
+      var u = String(url || '').trim();
+      var m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,})/);
+      if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0';
+      m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      return m ? 'https://player.vimeo.com/video/' + m[1] : '';
+    };
+    var SIZES = ['third', 'half', 'full'];
+    var SIZE_NAME = { auto: '자동', third: '한 줄에 3장', half: '한 줄에 2장', full: '한 줄 전체' };
+    var ratioOf = function (r) { return /^\d+\/\d+$/.test(r || '') ? r.replace('/', ' / ') : ''; };
+
+    // 세로형이면 한 줄에 3장 (사이트와 같은 규칙)
+    var markTall = function (e) {
+      var m = e.target, cell = m.parentNode;
+      if (!cell || !cell.classList.contains('auto')) return;
+      var w = m.naturalWidth || m.videoWidth, hh = m.naturalHeight || m.videoHeight;
+      if (w && hh) cell.classList.toggle('tall', hh > w);
+    };
+
+    function media(src, video, controls) {
+      if (!src) return h('div', { className: 'miss' }, '파일을 골라주세요');
+      return video
+        ? h('video', { src: src, controls: true, muted: !controls, loop: !controls, playsInline: true, preload: 'metadata', onLoadedMetadata: markTall })
+        : h('img', { src: src, alt: '', onLoad: markTall });
+    }
+
+    function cell(it, i, asset) {
+      if (!it) return null;
+      var size = SIZES.indexOf(it.size) > -1 ? it.size : 'auto';
+      var tag = function (kind) { return h('span', { className: 'tag' }, kind + ' · ' + SIZE_NAME[size]); };
+      var src = it.src || it.url || '';
+      var link = it.type === 'embed' || /^https?:\/\//i.test(src) && (embedSrc(src) || igLink(src));
+      if (link) {
+        var url = it.url || src, ig = igLink(url);
+        if (ig) return h('div', { key: i, className: 'ig ' + (size === 'auto' ? 'tall' : 's-' + size) }, tag('Instagram'),
+          h('iframe', { src: ig + 'embed/', title: 'instagram', loading: 'lazy' }));
+        var e = embedSrc(url), r = ratioOf(it.ratio) || '16 / 9';
+        return h('div', { key: i, className: 'wide ' + (size === 'auto' ? 's-full' : 's-' + size), style: { aspectRatio: r } }, tag('영상 링크'),
+          e ? h('iframe', { src: e, title: 'video', allowFullScreen: true }) : h('div', { className: 'miss', style: { position: 'absolute', inset: 0, aspectRatio: 'auto' } }, '영상 주소를 확인해주세요'));
+      }
+      var video = it.type === 'video' || (!it.type && isVideo(src));
+      var url2 = src ? asset(src) : '';
+      var ratio = ratioOf(it.ratio);
+      var cls = (size === 'auto' ? 'auto' : 's-' + size) + (ratio ? ' fixed' : '');
+      return h('div', { key: i, className: cls, style: ratio ? { aspectRatio: ratio } : null },
+        tag(video ? '영상' : '이미지'), media(url2, video, it.controls));
+    }
+
+    var ProjectsPreview = createClass({
+      render: function () {
+        var self = this;
+        var asset = function (p) { var a = self.props.getAsset(p); return a ? a.toString() : p; };
+        var data = this.props.entry.getIn(['data', 'projects']);
+        var list = data && data.toJS ? data.toJS() : [];
+        return h('div', { className: 'pv' },
+          h('p', { className: 'pv-note' }, '사이트 상세 페이지의 이미지·영상 배치를 미리 보여줍니다. (실제 화면은 이보다 넓어요)'),
+          list.map(function (p, n) {
+            var cover = Array.isArray(p.cover) ? p.cover[0] : p.cover;
+            var csrc = cover && (cover.src || (typeof cover === 'string' ? cover : ''));
+            var gal = (p.gallery || []).map(function (it) { return typeof it === 'string' ? { src: it } : it; });
+            return h('section', { key: n, className: 'pv-proj' },
+              h('h2', null, p.name || '(이름 없음)'),
+              h('p', { className: 'pv-meta' }, [p.type, p.year].filter(Boolean).join(' · ')),
+              h('div', { className: 'pv-label' }, '대표 이미지 / 영상'),
+              h('div', { className: 'pv-cover' }, csrc ? media(asset(csrc), cover.type === 'video' || isVideo(csrc), false) : h('div', { className: 'miss', style: { position: 'absolute', inset: 0, aspectRatio: 'auto' } }, '대표 이미지를 넣어주세요')),
+              h('div', { className: 'pv-label' }, '갤러리'),
+              gal.length ? h('div', { className: 'g' }, gal.map(function (it, i) { return cell(it, i, asset); })) : h('div', { className: 'miss' }, '갤러리가 비어 있어요'));
+          }));
+      }
+    });
+    CMS.registerPreviewTemplate('projects', ProjectsPreview);
+  })();
+  </script>
 </body>
 </html>
