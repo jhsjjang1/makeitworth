@@ -4,7 +4,12 @@
       "name": "Beyond the Trails",
       "type": "Branding",
       "year": "2025",
-      "cover": "https://framerusercontent.com/images/96e8mgrVbDnDGwRBEHgsnsokvQ.jpg",
+      "cover": [
+        {
+          "type": "image",
+          "src": "https://framerusercontent.com/images/96e8mgrVbDnDGwRBEHgsnsokvQ.jpg"
+        }
+      ],
       "client": "",
       "role": "Branding",
       "about": "",
@@ -16,7 +21,12 @@
       "name": "Solis",
       "type": "Art Direction",
       "year": "2025",
-      "cover": "https://framerusercontent.com/assets/kHiR3JVfmJ7TkZeMexHq5MTN1k.mp4",
+      "cover": [
+        {
+          "type": "video",
+          "src": "https://framerusercontent.com/assets/kHiR3JVfmJ7TkZeMexHq5MTN1k.mp4"
+        }
+      ],
       "client": "",
       "role": "Art Direction",
       "about": "",
@@ -28,7 +38,12 @@
       "name": "top mart",
       "type": "Contents",
       "year": "2026",
-      "cover": "https://framerusercontent.com/images/rYQLOxfB8L6dAFCLF79ELjYV9c.png",
+      "cover": [
+        {
+          "type": "image",
+          "src": "https://framerusercontent.com/images/rYQLOxfB8L6dAFCLF79ELjYV9c.png"
+        }
+      ],
       "client": "",
       "role": "Contents",
       "about": "",
@@ -40,7 +55,12 @@
       "name": "DNQ",
       "type": "Branding",
       "year": "2026",
-      "cover": "https://framerusercontent.com/assets/lTadfZic9rj3CdeQKX7uvHCis.mp4",
+      "cover": [
+        {
+          "type": "video",
+          "src": "https://framerusercontent.com/assets/lTadfZic9rj3CdeQKX7uvHCis.mp4"
+        }
+      ],
       "client": "",
       "role": "Branding",
       "about": "",
@@ -52,7 +72,12 @@
       "name": "Size of",
       "type": "Video",
       "year": "2026",
-      "cover": "https://framerusercontent.com/images/YCbHMYZfsTO5n6KUyNVZANj86A.jpg",
+      "cover": [
+        {
+          "type": "image",
+          "src": "https://framerusercontent.com/images/YCbHMYZfsTO5n6KUyNVZANj86A.jpg"
+        }
+      ],
       "client": "",
       "role": "Video",
       "about": "",
@@ -64,7 +89,12 @@
       "name": "looup",
       "type": "Video",
       "year": "2025",
-      "cover": "https://framerusercontent.com/images/YhHcxhRvDAU0IO5gjHNN5t0IDyU.jpg",
+      "cover": [
+        {
+          "type": "image",
+          "src": "https://framerusercontent.com/images/YhHcxhRvDAU0IO5gjHNN5t0IDyU.jpg"
+        }
+      ],
       "client": "",
       "role": "Video",
       "about": "",

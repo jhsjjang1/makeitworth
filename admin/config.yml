@@ -2,7 +2,7 @@
 # ▼ 아래 repo 를 본인 GitHub 아이디/저장소 이름으로 바꿔주세요. 예) repo: miwdesign/portfolio
 backend:
   name: github
-  repo: jhsjjang1/makeitworth
+  repo: YOUR-GITHUB-ID/YOUR-REPO-NAME
   branch: main
 
 locale: ko
@@ -36,9 +36,25 @@ collections:
                 hint: 분류를 더 추가하려면 admin/config.yml 의 options 에 이름을 넣으세요.
               - { label: 연도, name: year, widget: string, default: "2026" }
               - label: 대표 이미지 또는 영상
+                label_singular: 대표 이미지/영상
                 name: cover
-                widget: file
-                hint: 목록 카드, 메인 페이지 미리보기, 상세 페이지 큰 이미지에 쓰입니다. jpg·png·webp·mp4 가능
+                widget: list
+                min: 1
+                max: 1
+                hint: "목록 카드, 메인 페이지 미리보기, 상세 페이지 큰 화면에 쓰입니다. '추가'를 눌러 이미지 또는 영상을 고르세요. (하나만 넣을 수 있어요)"
+                types:
+                  - label: 이미지
+                    name: image
+                    widget: object
+                    summary: "이미지 · {{fields.src}}"
+                    fields:
+                      - { label: 이미지 파일, name: src, widget: image, hint: "jpg · png · webp · gif" }
+                  - label: 영상
+                    name: video
+                    widget: object
+                    summary: "영상 · {{fields.src}}"
+                    fields:
+                      - { label: 영상 파일, name: src, widget: file, hint: "mp4 권장 (소리 없이 자동 반복 재생됩니다). 50MB 이하로 줄여서 올려주세요." }
               - { label: 클라이언트, name: client, widget: string, required: false }
               - { label: 역할, name: role, widget: string, required: false }
               - label: About Project (소개)
@@ -54,9 +70,29 @@ collections:
                 name: solutions
                 widget: text
                 required: false
-              - label: 갤러리 이미지
+              - label: 갤러리 (이미지 · 영상)
+                label_singular: 갤러리 항목
                 name: gallery
                 widget: list
                 required: false
-                hint: 상세 페이지 가운데 2열로 보입니다. 짝수 개(2, 4, 6…)가 보기 좋아요.
-                field: { label: 이미지 또는 영상, name: image, widget: file }
+                hint: "상세 페이지 가운데에 보입니다. '추가'를 눌러 이미지 / 영상 파일 / 영상 링크 중에서 고르세요. 이미지와 영상 파일은 2열로, 영상 링크는 한 줄 전체로 크게 나옵니다."
+                types:
+                  - label: 이미지
+                    name: image
+                    widget: object
+                    summary: "이미지 · {{fields.src}}"
+                    fields:
+                      - { label: 이미지 파일, name: src, widget: image, hint: "jpg · png · webp · gif" }
+                  - label: 영상 파일
+                    name: video
+                    widget: object
+                    summary: "영상 · {{fields.src}}"
+                    fields:
+                      - { label: 영상 파일, name: src, widget: file, hint: "mp4 권장. 50MB 이하로 줄여서 올려주세요. 긴 영상은 아래 '영상 링크'를 쓰세요." }
+                      - { label: 재생 버튼과 소리 켜기, name: controls, widget: boolean, default: false, required: false, hint: "끄면 소리 없이 자동 반복 재생, 켜면 재생 버튼을 눌러 소리와 함께 봅니다." }
+                  - label: 영상 링크 (YouTube · Vimeo)
+                    name: embed
+                    widget: object
+                    summary: "링크 · {{fields.url}}"
+                    fields:
+                      - { label: 영상 주소, name: url, widget: string, hint: "예) https://www.youtube.com/watch?v=… 또는 https://vimeo.com/…" }
