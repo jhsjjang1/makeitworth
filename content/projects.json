@@ -303,7 +303,21 @@
         }
       ],
       "client": "https://www.youtube.com/@soohyo/videos",
-      "role": "Video Editor"
+      "role": "Video Editor",
+      "gallery": [
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/농심호텔.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/소노캄고양.jpg"
+        }
+      ]
     }
   ]
 }
