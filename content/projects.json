@@ -193,12 +193,12 @@
       "year": "2026"
     },
     {
-      "name": "DNQ",
-      "client": "",
+      "name": "백년농가",
+      "client": "https://www.instagram.com/centuryfarm_official/reels/",
       "about": "",
       "gallery": [],
       "problems": "",
-      "role": "Branding",
+      "role": "Video",
       "cover": [
         {
           "type": "video",
@@ -206,7 +206,7 @@
         }
       ],
       "solutions": "",
-      "type": "Branding",
+      "type": "Video",
       "year": "2026"
     },
     {
