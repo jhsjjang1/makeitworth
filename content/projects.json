@@ -1,6 +1,117 @@
 {
   "projects": [
     {
+      "year": "2026",
+      "name": "soohyo/youtube",
+      "type": "Video",
+      "cover": [
+        {
+          "type": "image",
+          "src": "/images/uploads/농심호텔.jpg"
+        }
+      ],
+      "client": "https://www.youtube.com/@soohyo/videos",
+      "role": "Video Editor",
+      "gallery": [
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/농심호텔.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/소노캄고양.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/떡볶이.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/대전결혼식.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/울산문화박람회.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/해운대파라다이스맛집.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/서울당일치기-결혼식편-.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/울산혼술.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/부산불꽃축제.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/울산롯데호텔.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/울산창업페스타.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/서울2박3일-투어.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/람보르기니.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/대구_스타벅스.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/마린시티데이트코스.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/가지산3전3패.jpg"
+        }
+      ]
+    },
+    {
       "name": "Beyond the Trails",
       "client": "",
       "about": "",
@@ -291,33 +402,6 @@
       "solutions": "제품의 주황색과 블랙 패키지를 영상의 주요 시각 요소로 활용하고,\n낮과 밤의 대비를 중심으로 콘텐츠를 구성했습니다.\nAI를 활용해 제품 이미지를 영상 콘텐츠로 확장하고,\n릴스에 적합한 짧고 직관적인 형식으로 브랜드 메시지를 전달했습니다.",
       "type": "Video",
       "year": "2025"
-    },
-    {
-      "year": "2026",
-      "name": "soohyo/youtube",
-      "type": "Video",
-      "cover": [
-        {
-          "type": "image",
-          "src": "/images/uploads/농심호텔.jpg"
-        }
-      ],
-      "client": "https://www.youtube.com/@soohyo/videos",
-      "role": "Video Editor",
-      "gallery": [
-        {
-          "type": "image",
-          "size": "auto",
-          "ratio": "original",
-          "src": "/images/uploads/농심호텔.jpg"
-        },
-        {
-          "type": "image",
-          "size": "auto",
-          "ratio": "original",
-          "src": "/images/uploads/소노캄고양.jpg"
-        }
-      ]
     }
   ]
 }
