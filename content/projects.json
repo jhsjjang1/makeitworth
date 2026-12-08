@@ -2,6 +2,117 @@
   "projects": [
     {
       "year": "2026",
+      "name": "soohyo/Short-form",
+      "type": "Video",
+      "cover": [
+        {
+          "type": "image",
+          "src": "/images/uploads/로고.png"
+        }
+      ],
+      "client": "https://www.youtube.com/@soohyo/shorts",
+      "role": "Video Editor",
+      "gallery": [
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/농심호텔객실.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/농심부대시설.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/대구그랜드호텔-스타벅스.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/하이디라오서울.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/남대문시장.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/명동루이티하우스.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/서울역문화역284.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/울산언양짬뽕.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/엣지숏폼.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/갓포이찌.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/김세중미술관.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/대전시립미술관.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/울산역라면.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/유에코숏폼.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/대전연선흠.jpg"
+        },
+        {
+          "type": "image",
+          "size": "auto",
+          "ratio": "original",
+          "src": "/images/uploads/부티크베이커리부산.jpg"
+        }
+      ]
+    },
+    {
+      "year": "2026",
       "name": "soohyo/Long-form",
       "type": "Video",
       "cover": [
