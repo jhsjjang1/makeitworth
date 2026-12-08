@@ -2,7 +2,7 @@
 # ▼ 아래 repo 를 본인 GitHub 아이디/저장소 이름으로 바꿔주세요. 예) repo: miwdesign/portfolio
 backend:
   name: github
-  repo: YOUR-GITHUB-ID/YOUR-REPO-NAME
+  repo: jhsjang1/makeitworth
   branch: main
 
 locale: ko
