@@ -291,6 +291,19 @@
       "solutions": "제품의 주황색과 블랙 패키지를 영상의 주요 시각 요소로 활용하고,\n낮과 밤의 대비를 중심으로 콘텐츠를 구성했습니다.\nAI를 활용해 제품 이미지를 영상 콘텐츠로 확장하고,\n릴스에 적합한 짧고 직관적인 형식으로 브랜드 메시지를 전달했습니다.",
       "type": "Video",
       "year": "2025"
+    },
+    {
+      "year": "2026",
+      "name": "soohyo/youtube",
+      "type": "Video",
+      "cover": [
+        {
+          "type": "image",
+          "src": "/images/uploads/농심호텔.jpg"
+        }
+      ],
+      "client": "https://www.youtube.com/@soohyo/videos",
+      "role": "Video Editor"
     }
   ]
 }
