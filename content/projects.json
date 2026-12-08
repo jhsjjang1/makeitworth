@@ -36,11 +36,20 @@
     },
     {
       "name": "top mart",
-      "client": "",
+      "client": "https://www.instagram.com/topmart_seowon/",
       "about": "",
-      "gallery": [],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/images/uploads/20261208_222741.jpg"
+        },
+        {
+          "type": "image",
+          "src": "/images/uploads/20261208_222748.jpg"
+        }
+      ],
       "problems": "",
-      "role": "Contents",
+      "role": "카드뉴스, 릴스",
       "cover": [
         {
           "type": "image",
