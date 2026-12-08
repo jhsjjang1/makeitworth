@@ -196,13 +196,20 @@
       "name": "백년농가",
       "client": "https://www.instagram.com/centuryfarm_official/reels/",
       "about": "",
-      "gallery": [],
+      "gallery": [
+        {
+          "type": "embed",
+          "size": "auto",
+          "ratio": "9/16",
+          "url": "https://www.instagram.com/reel/DgrlCIdBKn7/"
+        }
+      ],
       "problems": "",
       "role": "Video",
       "cover": [
         {
-          "type": "image",
-          "src": "/images/uploads/20261209_003623.jpg"
+          "type": "video",
+          "src": "https://framerusercontent.com/assets/lTadfZic9rj3CdeQKX7uvHCis.mp4"
         }
       ],
       "solutions": "",
