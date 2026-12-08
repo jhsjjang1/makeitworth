@@ -1,6 +1,7 @@
 {
   "title": "Contact",
   "intro": "Let’s stay in touch and create incredible things together, turning ideas into reality with passion, creativity, and innovation",
+  "show_form": true,
   "form": {
     "name": "Your Name",
     "email": "Your Email",
@@ -11,11 +12,25 @@
   "section_label": "Stay close to us",
   "socials_label": "Socials",
   "socials": [
-    { "name": "Instagram", "url": "https://www.instagram.com/" },
-    { "name": "Twitter (X)", "url": "https://x.com/" },
-    { "name": "LinkedIn", "url": "https://www.linkedin.com/" }
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "name": "Twitter (X)",
+      "url": "https://x.com/"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/"
+    }
   ],
   "touch_label": "Get in touch",
-  "email": "makeitworth.design@gmail.com",
-  "phone": ""
+  "touch": [
+    {
+      "name": "makeitworth.design@gmail.com",
+      "url": ""
+    }
+  ],
+  "email": "makeitworth.design@gmail.com"
 }

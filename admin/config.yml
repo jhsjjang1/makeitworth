@@ -2,7 +2,7 @@
 # ▼ 아래 repo 를 본인 GitHub 아이디/저장소 이름으로 바꿔주세요. 예) repo: miwdesign/portfolio
 backend:
   name: github
-  repo: jhsjjang1/makeitworth
+  repo: YOUR-GITHUB-ID/YOUR-REPO-NAME
   branch: main
 
 locale: ko
@@ -31,9 +31,14 @@ collections:
               - { label: 프로젝트 이름, name: name, widget: string }
               - label: 분류
                 name: type
-                widget: select
-                options: [Branding, Art Direction, Contents, Video]
-                hint: 분류를 더 추가하려면 admin/config.yml 의 options 에 이름을 넣으세요.
+                widget: relation
+                collection: site
+                file: categories
+                search_fields: ["categories.*.name"]
+                value_field: "categories.*.name"
+                display_fields: ["categories.*.name"]
+                options_length: 100
+                hint: "분류 목록은 왼쪽 메뉴 '사이트 내용 → 분류 (Category)'에서 추가·수정·삭제할 수 있어요."
               - { label: 연도, name: year, widget: string, default: "2026" }
               - label: 대표 이미지 또는 영상
                 label_singular: 대표 이미지/영상
@@ -75,9 +80,40 @@ collections:
                 name: gallery
                 widget: list
                 required: false
-                hint: "상세 페이지 가운데에 보입니다. '추가'를 눌러 이미지 / 영상 파일 / 영상 링크 중에서 고르고, 항목마다 크기(한 줄에 3장·2장·전체)와 비율을 고를 수 있어요. 오른쪽 미리보기에서 사이트에 보일 모습을 바로 확인할 수 있어요."
+                hint: "상세 페이지 가운데에 보입니다. '추가'를 눌러 이미지 여러 장 / 이미지 한 장 / 영상 파일 / 영상 링크 중에서 고르고, 항목마다 크기(한 줄에 3장·2장·전체)와 비율을 고를 수 있어요. 오른쪽 미리보기에서 사이트에 보일 모습을 바로 확인할 수 있어요."
                 types:
-                  - label: 이미지
+                  - label: 이미지 여러 장 (한 번에 올리기)
+                    name: images
+                    widget: object
+                    summary: "이미지 여러 장"
+                    fields:
+                      - { label: 이미지 파일들, name: srcs, widget: images, hint: "여러 장을 한꺼번에 끌어다 놓거나, 눌러서 한 번에 고르세요(Ctrl·Shift 누르고 여러 개 선택). 사진 아래 ◀ ▶ 로 순서를 바꾸고 ✕ 로 뺄 수 있어요. 크기·비율은 여기 사진 모두에 똑같이 적용돼요." }
+                      - label: 크기
+                        name: size
+                        widget: select
+                        default: auto
+                        required: false
+                        hint: "한 줄에 몇 장 놓을지 고릅니다. 같은 크기끼리 이어서 넣으면 줄이 깔끔하게 맞아요."
+                        options:
+                          - { label: "자동 (세로형은 한 줄에 3장, 가로형은 2장)", value: auto }
+                          - { label: "작게 · 한 줄에 3장", value: third }
+                          - { label: "중간 · 한 줄에 2장", value: half }
+                          - { label: "크게 · 한 줄 전체", value: full }
+                      - label: 비율
+                        name: ratio
+                        widget: select
+                        default: original
+                        required: false
+                        hint: "원본과 다른 비율을 고르면 가운데를 기준으로 잘라서 맞춥니다. 보통은 '원본 비율 그대로'를 두세요."
+                        options:
+                          - { label: "원본 비율 그대로 (자르지 않음)", value: original }
+                          - { label: "4:5 세로 (카드뉴스 1080×1350)", value: "4/5" }
+                          - { label: "1:1 정사각형 (1080×1080)", value: "1/1" }
+                          - { label: "9:16 세로 (릴스·쇼츠 1080×1920)", value: "9/16" }
+                          - { label: "3:4 세로", value: "3/4" }
+                          - { label: "4:3 가로", value: "4/3" }
+                          - { label: "16:9 가로 (1920×1080)", value: "16/9" }
+                  - label: 이미지 (한 장)
                     name: image
                     widget: object
                     summary: "이미지 · {{fields.src}}"
@@ -168,35 +204,128 @@ collections:
                           - { label: "9:16 세로 (쇼츠)", value: "9/16" }
                           - { label: "4:5 세로", value: "4/5" }
                           - { label: "1:1 정사각형", value: "1/1" }
+      - name: info
+        label: Info 페이지
+        file: content/info.json
+        editor:
+          preview: false
+        fields:
+          - { label: 맨 위 큰 문장, name: title, widget: text, required: false, hint: "비우면 문장이 사라집니다." }
+          - { label: 큰 이미지, name: image, widget: image, required: false, hint: "문장 아래 화면 가득 보이는 사진 (가로형 권장, 약 1600×880). '이미지 삭제'를 누르면 사진 칸이 사라집니다." }
+          - { label: "소개 제목", name: who_label, widget: string, required: false, hint: "예) Who I am — 비우면 제목만 사라집니다." }
+          - { label: "소개 글", name: who, widget: text, required: false, hint: "빈 줄을 넣으면 문단이 나뉩니다. 제목·글·링크를 모두 비우면 이 칸이 통째로 사라져요." }
+          - label: 소개 아래 링크
+            label_singular: 링크
+            name: who_links
+            widget: list
+            required: false
+            summary: "{{fields.name}} · {{fields.url}}"
+            hint: "소개 글 아래 밑줄 링크로 보여요. 예) 이력서 보기, Instagram, Behance"
+            fields:
+              - { label: 보이는 글자, name: name, widget: string }
+              - { label: 링크 주소, name: url, widget: string, required: false, hint: "https://... / 이메일 / 전화번호. 비우면 글자만 보여요." }
+          - { label: "서비스 제목", name: services_label, widget: string, required: false }
+          - label: 서비스 목록
+            label_singular: 서비스
+            name: services
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            hint: 끌어서 순서를 바꾸고 ✕로 뺄 수 있어요. 제목과 목록을 모두 비우면 이 칸이 사라져요.
+            fields:
+              - { label: 이름, name: name, widget: string }
+              - { label: 링크 주소, name: url, widget: string, required: false, hint: "넣으면 누르면 이동하는 링크가 돼요. 비우면 글자만." }
+          - { label: "클라이언트 제목", name: clients_label, widget: string, required: false }
+          - label: 클라이언트 목록
+            label_singular: 클라이언트
+            name: clients
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            hint: 끌어서 순서를 바꾸고 ✕로 뺄 수 있어요. 제목과 목록을 모두 비우면 이 칸이 사라져요.
+            fields:
+              - { label: 이름, name: name, widget: string }
+              - { label: 링크 주소, name: url, widget: string, required: false, hint: "예) https://www.instagram.com/... 비우면 글자만." }
+          - { label: "수상 제목", name: awards_label, widget: string, required: false }
+          - { label: "수상 소개 문장", name: awards_intro, widget: text, required: false }
+          - label: 수상 · 경력 목록
+            label_singular: 항목
+            name: awards
+            widget: list
+            required: false
+            summary: "{{fields.platform}} · {{fields.title}} · {{fields.year}}"
+            hint: "한 줄에 4칸(기관 · 내용 · 프로젝트 · 연도). 링크를 넣으면 그 줄 전체가 링크가 돼요. 제목·문장·목록을 모두 비우면 이 칸이 사라져요."
+            fields:
+              - { label: "기관 / 플랫폼", name: platform, widget: string, required: false }
+              - { label: "내용 (상 이름 등)", name: title, widget: string, required: false }
+              - { label: "프로젝트", name: project, widget: string, required: false }
+              - { label: "연도", name: year, widget: string, required: false }
+              - { label: "링크 주소", name: url, widget: string, required: false }
+      - name: categories
+        label: 분류 (Category)
+        file: content/categories.json
+        editor:
+          preview: false
+        fields:
+          - label: 분류 목록
+            label_singular: 분류
+            name: categories
+            widget: list
+            summary: "{{fields.name}}"
+            hint: "Works 페이지 필터 버튼에 이 순서대로 보여요. 끌어서 순서를 바꿀 수 있어요. 이름을 바꾸거나 지웠다면, 그 분류를 쓰던 프로젝트에서 분류를 다시 골라주세요."
+            fields:
+              - { label: 분류 이름, name: name, widget: string }
       - name: contact
         label: Contact 페이지
         file: content/contact.json
         fields:
-          - { label: 큰 제목, name: title, widget: string, default: Contact, hint: "화면에는 대문자로 보입니다." }
-          - { label: 오른쪽 소개 문구, name: intro, widget: text }
+          - { label: 큰 제목, name: title, widget: string, required: false, hint: "화면에는 대문자로 보입니다. 비우면 사라져요." }
+          - { label: 오른쪽 소개 문구, name: intro, widget: text, required: false, hint: "비우면 사라져요." }
+          - { label: 문의 양식 보이기, name: show_form, widget: boolean, default: true, required: false, hint: "끄면 문의 양식(이름·이메일·메시지 칸)이 사라져요." }
           - label: 문의 양식 글자
             name: form
             widget: object
             collapsed: true
-            hint: 양식 칸 안의 안내 글자와 버튼 이름입니다.
+            required: false
+            hint: 양식 칸 안의 안내 글자와 버튼 이름입니다. 칸 안내 글자는 비워도 돼요.
             fields:
-              - { label: 이름 칸, name: name, widget: string, default: Your Name }
-              - { label: 이메일 칸, name: email, widget: string, default: Your Email }
-              - { label: 메시지 칸, name: message, widget: string, default: Your Message }
-              - { label: 버튼, name: button, widget: string, default: Submit }
-              - { label: 보낸 뒤 안내 문구, name: success, widget: string, default: "Thank you! Your message has been sent." }
-          - { label: 아래 영역 왼쪽 제목, name: section_label, widget: string, default: Stay close to us }
-          - { label: SNS 제목, name: socials_label, widget: string, default: Socials }
+              - { label: 이름 칸, name: name, widget: string, required: false }
+              - { label: 이메일 칸, name: email, widget: string, required: false }
+              - { label: 메시지 칸, name: message, widget: string, required: false }
+              - { label: 버튼, name: button, widget: string, required: false, hint: "비우면 Submit 으로 보여요." }
+              - { label: 보낸 뒤 안내 문구, name: success, widget: string, required: false }
+          - { label: 아래 영역 왼쪽 제목, name: section_label, widget: string, required: false, hint: "예) Stay close to us — 비우면 사라져요." }
+          - { label: SNS 제목, name: socials_label, widget: string, required: false }
           - label: SNS 링크
             label_singular: SNS 링크
             name: socials
             widget: list
             required: false
             summary: "{{fields.name}} · {{fields.url}}"
-            hint: 위에 있는 것부터 보입니다. 끌어서 순서를 바꿀 수 있어요.
+            hint: 위에 있는 것부터 보입니다. 끌어서 순서를 바꾸고 ✕로 뺄 수 있어요. 제목과 목록을 모두 비우면 이 칸이 사라져요.
             fields:
               - { label: 이름, name: name, widget: string, hint: "예) Instagram" }
-              - { label: 주소, name: url, widget: string, hint: "예) https://www.instagram.com/내아이디" }
-          - { label: 연락처 제목, name: touch_label, widget: string, default: Get in touch }
-          - { label: 이메일, name: email, widget: string, hint: "Contact 페이지와 사이트 곳곳(메인 아래, 하단)의 이메일 주소가 모두 이걸로 바뀝니다." }
-          - { label: 전화번호, name: phone, widget: string, required: false, hint: "비워 두면 보이지 않습니다." }
+              - { label: 주소, name: url, widget: string, required: false, hint: "예) https://www.instagram.com/내아이디 — 비우면 글자만 보여요." }
+          - { label: 연락처 제목, name: touch_label, widget: string, required: false, hint: "예) Get in touch" }
+          - label: 연락처 목록
+            label_singular: 연락처
+            name: touch
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            hint: "이메일 주소나 전화번호를 적으면 누르면 메일/전화로 바로 연결돼요. 다른 주소로 보내고 싶으면 '링크 주소'를 넣으세요."
+            fields:
+              - { label: 보이는 글자, name: name, widget: string, hint: "예) makeitworth.design@gmail.com / 010-1234-5678 / 카카오톡 오픈채팅" }
+              - { label: 링크 주소, name: url, widget: string, required: false, hint: "비우면 이메일·전화번호는 자동 연결, 그 밖의 글자는 링크 없이 보여요." }
+          - { label: 대표 이메일, name: email, widget: string, required: false, hint: "문의 양식이 메일로 갈 때, 그리고 메인·Info·Contact 아래쪽에 보이는 이메일 주소입니다." }
+      - name: footer
+        label: 아래쪽 공통 영역 (메인 · Info · Contact)
+        file: content/footer.json
+        editor:
+          preview: false
+        fields:
+          - { label: 마무리 문구, name: closing_text, widget: text, required: false, hint: "페이지 아래쪽 큰 문구 (예: 가치를 만들다 / make it worth). 줄바꿈 그대로 보여요. 비우면 사라져요." }
+          - { label: 마무리 문구 아래 이메일 보이기, name: closing_email, widget: boolean, default: true, required: false, hint: "Contact 페이지의 '대표 이메일'이 보여요." }
+          - { label: 맨 아래 왼쪽 이름, name: logo, widget: string, required: false, hint: "® 기호를 넣으면 작게 보여요. 비우면 사라져요." }
+          - { label: 맨 아래 이메일 보이기, name: footer_email, widget: boolean, default: true, required: false }
+          - { label: 맨 아래 오른쪽 글자, name: copyright, widget: string, required: false, hint: "예) © 2026" }

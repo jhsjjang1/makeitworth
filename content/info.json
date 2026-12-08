@@ -1,0 +1,99 @@
+{
+  "title": "Collaborated with brands like Gucci, Prada, Louis Vuitton, and Balenciaga.",
+  "image": "https://framerusercontent.com/images/WUwqS0wybiVkJMA5zKMXZ2zDKo.jpg",
+  "who_label": "Who I am",
+  "who": "A passionate UI/UX designer who loves crafting beautiful and user-friendly digital experiences.\n\nWith a keen eye for design and a love for problem-solving, I create intuitive interfaces that make users feel right at home.",
+  "who_links": [],
+  "services_label": "Services",
+  "services": [
+    {
+      "name": "Art Direction",
+      "url": ""
+    },
+    {
+      "name": "Digital Brand Identity",
+      "url": ""
+    },
+    {
+      "name": "Web Design",
+      "url": ""
+    },
+    {
+      "name": "Framer Development",
+      "url": ""
+    }
+  ],
+  "clients_label": "Clients",
+  "clients": [
+    {
+      "name": "Louis Vuitton",
+      "url": ""
+    },
+    {
+      "name": "Ralph Lauren",
+      "url": ""
+    },
+    {
+      "name": "Framer",
+      "url": ""
+    },
+    {
+      "name": "Contra",
+      "url": ""
+    },
+    {
+      "name": "Dribbble",
+      "url": ""
+    },
+    {
+      "name": "Nike",
+      "url": ""
+    }
+  ],
+  "awards_label": "Awards",
+  "awards_intro": "Honored by leading design platforms for outstanding creativity, innovation, and user experience.",
+  "awards": [
+    {
+      "platform": "Awwwards",
+      "title": "STD",
+      "project": "Lumière Studio",
+      "year": "2022",
+      "url": ""
+    },
+    {
+      "platform": "Webby Awards",
+      "title": "Best UX Design Nominee",
+      "project": "Noir",
+      "year": "2023",
+      "url": ""
+    },
+    {
+      "platform": "FWA",
+      "title": "Innovation & UI Excellence",
+      "project": "Horizon Interactive",
+      "year": "2023",
+      "url": ""
+    },
+    {
+      "platform": "FWA",
+      "title": "Cutting Edge Award",
+      "project": "Velvet Concept Store",
+      "year": "2023",
+      "url": ""
+    },
+    {
+      "platform": "Behance",
+      "title": "Featured in Interaction Design",
+      "project": "Minimal Mode",
+      "year": "2024",
+      "url": ""
+    },
+    {
+      "platform": "Dribbble",
+      "title": "Editor’s Pick for Web Design",
+      "project": "Studio Nouveau",
+      "year": "2025",
+      "url": ""
+    }
+  ]
+}

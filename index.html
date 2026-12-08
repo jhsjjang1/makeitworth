@@ -290,12 +290,11 @@ html, body { margin: 0; background: #fff; }
 #works .d-gallery > .fixed { display: block; aspect-ratio: var(--r); overflow: hidden; background: #f3f3f3; }
 #works .d-gallery > .fixed > img, #works .d-gallery > .fixed > video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 #works .d-gallery > .empty { aspect-ratio: 603 / 490; overflow: hidden; background: #f3f3f3; }
-#works .d-gallery .ig-box { width: 100%; max-width: 540px; container-type: inline-size; background: #f3f3f3; }
-#works .d-gallery .ig-box iframe { display: block; width: 100%; height: 880px; height: calc(125cqw + 205px); border: 0; background: #fff; }
+#works .d-gallery > .ig { min-height: 200px; }
+#works .d-gallery > .ig > blockquote, #works .d-gallery > .ig > iframe { margin: 0 !important; width: 100% !important; max-width: 540px !important; }
 #works .d-gallery + .d-block { margin-top: 120px; }
 #works .d-gallery > .wide { display: block; aspect-ratio: var(--r, 16 / 9); background: #f3f3f3; }
 #works .d-gallery > .wide iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-#works .d-gallery > .wide.tall { justify-self: center; width: 100%; max-width: 540px; }
 #works .d-gallery .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 #works .parallax img, #works .parallax video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); will-change: transform; }
 #works .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgb(153, 153, 153); }
@@ -305,10 +304,6 @@ html, body { margin: 0; background: #fff; }
 #works #detail { --pad: 60px; }
 #works .intro h1 { font-size: 120px; line-height: 116px; }
 #works .foot-top { grid-template-columns: 1fr; row-gap: 60px; }
-}
-/* 태블릿: Instagram 은 한 줄에 3장이면 너무 좁아서 2장으로 */
-@media (min-width: 810px) and (max-width: 1199px) {
-#works .d-gallery > .ig.tall, #works .d-gallery > .ig.s-third { grid-column: span 3; }
 }
 @media (max-width: 809px) {
 #works .intro h1 { font-size: 64px; line-height: 64px; margin-top: 60px; white-space: normal; }
@@ -348,7 +343,7 @@ html, body { margin: 0; background: #fff; }
 #contact form button:disabled { opacity: .5; cursor: default; }
 #contact .c-hp { position: absolute; left: -9999px; }
 #contact .c-done { margin-top: 16px; font-size: 16px; line-height: 19.2px; }
-#contact .c-intro { font-size: 30px; line-height: 36px; font-weight: 500; }
+#contact .c-intro { grid-column: 2; font-size: 30px; line-height: 36px; font-weight: 500; }
 #contact .c-lower { margin-top: 170px; align-items: start; }
 #contact .c-label { font-size: 16px; line-height: 19.2px; color: var(--gray); text-transform: uppercase; }
 #contact .c-lower > .c-label { grid-column: 1 / span 2; }
@@ -365,12 +360,69 @@ html, body { margin: 0; background: #fff; }
   #contact { --pad: 20px; --col-gap: 16px; }
   #contact .c-title { font-size: 64px; line-height: 64px; margin-top: 60px; }
   #contact .c-main { grid-template-columns: 1fr; row-gap: 48px; margin-top: 80px; }
-  #contact .c-intro { font-size: 22px; line-height: 28px; }
+  #contact .c-intro { grid-column: auto; font-size: 22px; line-height: 28px; }
   #contact .c-lower { margin-top: 100px; row-gap: 32px; }
   #contact .c-lower > .c-label, #contact .c-right { grid-column: 1 / -1; }
   #contact .c-right { grid-template-columns: 1fr; row-gap: 32px; }
   #contact footer.grid { grid-template-columns: 1fr; row-gap: 8px; margin-top: 120px; }
   #contact footer .mail, #contact footer .copy { grid-column: auto; justify-self: start; }
+}
+/* ===== Info 페이지 ===== */
+#info { --ink: rgb(9, 9, 11); --gray: rgba(128, 128, 128, 0.5); --line: rgb(241, 241, 241); --pad: 32px; --col-gap: 64px;
+  font-family: "Apfel Grotezk", "Inter", system-ui, sans-serif; font-weight: 500; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#info * { box-sizing: border-box; margin: 0; padding: 0; }
+#info a { color: inherit; text-decoration: none; }
+#info [hidden], #contact [hidden], [data-closing] [hidden], [data-foot] [hidden], [data-closing][hidden] { display: none !important; }
+#info .i-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 40px; font-size: 18px; line-height: 1.2; }
+#info .i-links:empty { display: none; }
+#info .i-links a { text-decoration: underline; text-underline-offset: 3px; transition: opacity .2s; }
+#info .i-links a:hover { opacity: .5; }
+#info a.i-award:hover { background: var(--line); }
+#info a.i-award > :last-child::after { content: ' ↗'; }
+#info .grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--col-gap); padding: 0 var(--pad); }
+#info .i-title { margin-top: 95px; padding: 0 var(--pad); font-size: 54px; line-height: 59.4px; font-weight: 500; }
+#info .i-hero { position: relative; margin-top: 80px; aspect-ratio: 1585 / 872; overflow: hidden; background: #f3f3f3; }
+#info .i-hero img, #info .i-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+#info .i-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--col-gap); align-items: start; padding: 80px var(--pad); border-bottom: 1px solid var(--line); }
+#info .i-label { font-size: 16px; line-height: 19.2px; color: var(--gray); text-transform: uppercase; }
+#info .i-who { font-size: 32px; line-height: 38.4px; }
+#info .i-who p + p { margin-top: 38.4px; }
+#info .i-list { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 24px; line-height: 28.8px; }
+#info .i-list a { transition: opacity .2s; }
+#info .i-list a:hover { opacity: .5; }
+#info .i-intro { font-size: 24px; line-height: 28.8px; }
+#info .i-awards { grid-column: 1 / -1; margin-top: 64px; }
+#info .i-award { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--col-gap); padding: 12px 24px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 16.8px; text-transform: uppercase; transition: background-color .25s ease; }
+#info .i-award:hover { background: var(--line); }
+#info .i-award > :last-child { justify-self: end; }
+#info .closing { margin-top: 120px; }
+#info .closing > div { grid-column: 3 / span 2; }
+#info .closing h5 { font-size: 24px; line-height: 28.8px; font-weight: 500; }
+#info .closing a { display: inline-block; margin-top: 10px; font-size: 16px; line-height: 1.2; text-decoration: underline; text-underline-offset: 2px; }
+#info footer.grid { margin-top: 120px; padding-bottom: 32px; font-size: 14px; line-height: 1.2; }
+#info footer .logo { text-transform: uppercase; color: #000; }
+#info footer .logo sup { font-family: Inter, sans-serif; font-size: 14px; vertical-align: baseline; text-transform: none; }
+#info footer .mail { grid-column: 3; }
+#info footer .copy { grid-column: 4; justify-self: end; }
+#info .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+#info .reveal.in { opacity: 1; transform: none; }
+@media (max-width: 809px) {
+  #info { --pad: 20px; --col-gap: 16px; }
+  #info .i-title { margin-top: 60px; font-size: 34px; line-height: 37.4px; }
+  #info .i-hero { margin-top: 48px; }
+  #info .i-row { padding: 60px var(--pad); row-gap: 64px; }
+  #info .i-row.stack { grid-template-columns: 1fr; }
+  #info .i-row.stack > .i-label[style*="hidden"] { display: none; }
+  #info #i-awards-row .i-intro { margin-top: -48px; }
+  #info .i-who { font-size: 28px; line-height: 33.6px; }
+  #info .i-who p + p { margin-top: 33.6px; }
+  #info .i-list, #info .i-intro { font-size: 20px; line-height: 24px; }
+  #info .i-awards { margin-top: 0; }
+  #info .i-award { grid-template-columns: 1fr; row-gap: 16px; padding: 16px 0; }
+  #info .i-award > :last-child { justify-self: start; }
+  #info .closing > div { grid-column: 1 / -1; }
+  #info footer.grid { grid-template-columns: 1fr; row-gap: 8px; }
+  #info footer .mail, #info footer .copy { grid-column: auto; justify-self: start; }
 }
 </style>
 </head>
@@ -384,7 +436,7 @@ html, body { margin: 0; background: #fff; }
   <nav>
     <ul>
       <li><a href="#works" class="roll"><span>Works</span><span>Works</span></a></li>
-      <li><a href="about.html" class="roll"><span>Info</span><span>Info</span></a></li>
+      <li><a href="#info" class="roll"><span>Info</span><span>Info</span></a></li>
       <li><a href="#contact" class="roll"><span>Contact</span><span>Contact</span></a></li>
     </ul>
   </nav>
@@ -410,17 +462,17 @@ html, body { margin: 0; background: #fff; }
   </div>
 </section>
 
-<section class="closing grid">
+<section class="closing grid" data-closing>
   <div>
-    <h5>가치를 만들다<br>make it worth</h5>
-    <a href="mailto:makeitworth.design@gmail.com" data-email>makeitworth.design@gmail.com</a>
+    <h5 data-closing-text>가치를 만들다<br>make it worth</h5>
+    <a href="mailto:makeitworth.design@gmail.com" data-email data-closing-mail>makeitworth.design@gmail.com</a>
   </div>
 </section>
 
-<footer class="grid">
-  <a href="#" class="logo">miw design<sup>®</sup></a>
-  <a class="mail" href="mailto:makeitworth.design@gmail.com" data-email>makeitworth.design@gmail.com</a>
-  <div class="copy">© 2026</div>
+<footer class="grid" data-foot>
+  <a href="#" class="logo" data-foot-logo>miw design<sup>®</sup></a>
+  <a class="mail" href="mailto:makeitworth.design@gmail.com" data-email data-foot-mail>makeitworth.design@gmail.com</a>
+  <div class="copy" data-foot-copy>© 2026</div>
 </footer>
 
 <div class="preview" id="preview"></div>
@@ -451,10 +503,46 @@ html, body { margin: 0; background: #fff; }
   </div>
 </section>
 
-<footer class="grid">
-  <a href="#" class="logo">miw design<sup>®</sup></a>
-  <a class="mail" href="mailto:makeitworth.design@gmail.com" data-email>makeitworth.design@gmail.com</a>
-  <div class="copy">© 2026</div>
+<footer class="grid" data-foot>
+  <a href="#" class="logo" data-foot-logo>miw design<sup>®</sup></a>
+  <a class="mail" href="mailto:makeitworth.design@gmail.com" data-email data-foot-mail>makeitworth.design@gmail.com</a>
+  <div class="copy" data-foot-copy>© 2026</div>
+</footer>
+</div>
+
+<div class="page" id="info" hidden>
+<h1 class="i-title reveal" id="i-title"></h1>
+<div class="i-hero reveal" id="i-hero"></div>
+
+<section class="i-row stack">
+  <p class="i-label reveal" id="i-who-label">Who I am</p>
+  <div class="reveal" id="i-who-box"><div class="i-who" id="i-who"></div><div class="i-links" id="i-who-links"></div></div>
+</section>
+<section class="i-row">
+  <p class="i-label reveal" id="i-services-label">Services</p>
+  <ul class="i-list reveal" id="i-services"></ul>
+</section>
+<section class="i-row">
+  <p class="i-label reveal" id="i-clients-label">Clients</p>
+  <ul class="i-list reveal" id="i-clients"></ul>
+</section>
+<section class="i-row stack" id="i-awards-row">
+  <p class="i-label reveal" id="i-awards-label">Awards</p>
+  <p class="i-intro reveal" id="i-awards-intro"></p>
+  <div class="i-awards reveal" id="i-awards"></div>
+</section>
+
+<section class="closing grid" data-closing>
+  <div>
+    <h5 data-closing-text>가치를 만들다<br>make it worth</h5>
+    <a href="mailto:makeitworth.design@gmail.com" data-email data-closing-mail>makeitworth.design@gmail.com</a>
+  </div>
+</section>
+
+<footer class="grid" data-foot>
+  <a href="#" class="logo" data-foot-logo>miw design<sup>®</sup></a>
+  <a class="mail" href="mailto:makeitworth.design@gmail.com" data-email data-foot-mail>makeitworth.design@gmail.com</a>
+  <div class="copy" data-foot-copy>© 2026</div>
 </footer>
 </div>
 
@@ -482,7 +570,7 @@ html, body { margin: 0; background: #fff; }
           <p>Main</p>
           <a href="#" class="roll"><span>Home</span><span>Home</span></a>
           <a href="#works" class="roll"><span>Works</span><span>Works</span></a>
-          <a href="about.html" class="roll"><span>Info</span><span>Info</span></a>
+          <a href="#info" class="roll"><span>Info</span><span>Info</span></a>
         </div>
         <div>
           <p>Contact</p>
@@ -650,43 +738,28 @@ const normItem = it => {
   if (it.type === 'embed') return it.url ? { type: 'embed', url: it.url, ...opt } : null;
   const src = it.src || it.image || '';
   // 영상 칸에 YouTube · Vimeo · Instagram 주소를 넣은 경우도 링크 영상으로 처리
-  if (/^https?:\/\//i.test(src) && parseEmbed(src)) return { type: 'embed', url: src, ...opt };
+  if (/^https?:\/\//i.test(src) && (embedSrc(src) || igLink(src))) return { type: 'embed', url: src, size: opt.size, ratio: '' };
   return src ? { type: it.type === 'video' || (!it.type && isVideo(src)) ? 'video' : 'image', src, controls: !!it.controls, ...opt } : null;
 };
+// '이미지 여러 장' 항목 → 사진 한 장씩 (크기·비율은 똑같이)
+const expandItem = it => it && it.type === 'images'
+  ? [].concat(it.srcs || []).filter(Boolean).map(src => ({ type: 'image', src, size: it.size, ratio: it.ratio }))
+  : [it];
 const coverOf = p => normItem(Array.isArray(p.cover) ? p.cover[0] : p.cover) || { type: 'image', src: '' };
+// YouTube · Vimeo 주소를 재생기 주소로 바꾸기
 // Instagram 게시물·릴스 주소 → 정리된 주소 (아니면 '')
 const igLink = url => {
   const m = String(url || '').match(/instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/i);
   return m ? `https://www.instagram.com/${m[1].toLowerCase() === 'p' ? 'p' : m[1].toLowerCase() === 'tv' ? 'tv' : 'reel'}/${m[2]}/` : '';
 };
-// "90", "1m30s", "1h2m3s" → 초
-const toSeconds = t => {
-  if (!t) return 0;
-  if (/^\d+$/.test(t)) return +t;
-  const m = String(t).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i);
-  return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
-};
-// 영상 링크 → { kind, src(재생기 주소), vertical(세로 영상 여부), link(원래 주소) } (모르는 주소면 null)
-const parseEmbed = url => {
+const embedSrc = url => {
   const u = String(url || '').trim();
-  const ig = igLink(u);
-  if (ig) return { kind: 'instagram', src: ig + 'embed/', vertical: true, link: ig };
-  let m = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([\w-]{6,})/i);
-  if (m) {
-    const start = toSeconds((u.match(/[?&#](?:t|start)=([\dhms]+)/i) || [])[1]);
-    return {
-      kind: 'youtube', vertical: /\/shorts\//i.test(u), link: u,
-      src: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1${start ? '&start=' + start : ''}`,
-    };
-  }
-  m = u.match(/vimeo\.com\/(?:.*?\/)?(\d{5,})(?:\/([\da-f]{6,}))?/i);
-  if (m) {
-    const hash = m[2] || (u.match(/[?&]h=([\da-f]+)/i) || [])[1];
-    return { kind: 'vimeo', vertical: false, link: u, src: `https://player.vimeo.com/video/${m[1]}?dnt=1${hash ? '&h=' + hash : ''}` };
-  }
-  return null;
+  let m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,})/);
+  if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`;
+  m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (m) return `https://player.vimeo.com/video/${m[1]}`;
+  return '';
 };
-const EMBED_NAME = { instagram: 'Instagram 릴스', youtube: 'YouTube 영상', vimeo: 'Vimeo 영상' };
 // 관리자에서 고른 크기(size)·비율(ratio)
 const SIZES = ['third', 'half', 'full'];
 const sizeClass = (it, auto) => SIZES.includes(it.size) ? 's-' + it.size : auto;
@@ -694,14 +767,12 @@ const ratioOf = it => /^\d+\/\d+$/.test(it.ratio || '') ? it.ratio.replace('/', 
 const galleryCell = it => {
   if (!it) return `<div class="empty reveal"><span class="ph">이미지를 넣어주세요</span></div>`;
   if (it.type === 'embed') {
-    const e = parseEmbed(it.url);
-    if (!e) return `<div class="wide s-full reveal"><span class="ph">영상 주소를 확인해주세요 (YouTube · Vimeo · Instagram)</span></div>`;
-    // Instagram: 공식 embed 화면을 iframe 으로 넣고, 높이는 Instagram 이 알려주는 값에 맞춤 (아래 message 처리)
-    if (e.kind === 'instagram') return `<div class="ig ${sizeClass(it, 'tall')} reveal"><div class="ig-box"><iframe class="ig-frame" src="${esc(e.src)}" title="${EMBED_NAME.instagram}" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write; web-share"></iframe></div></div>`;
-    // YouTube · Vimeo: 비율 상자 안에 재생기를 꽉 채움. 쇼츠(세로)는 기본 비율(16:9)이면 9:16 세로로 바꿔서 보여줌
-    const ratio = e.vertical && (!it.ratio || it.ratio === '16/9') ? '9 / 16' : ratioOf(it);
-    const auto = e.vertical ? 'tall' : 's-full';
-    return `<div class="wide ${sizeClass(it, auto)} reveal"${ratio ? ` style="--r:${ratio}"` : ''}><iframe src="${esc(e.src)}" title="${EMBED_NAME[e.kind]}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>`;
+    const ig = igLink(it.url);
+    if (ig) return `<div class="ig ${sizeClass(it, 'tall')} reveal"><blockquote class="instagram-media" data-instgrm-permalink="${esc(ig)}" data-instgrm-version="14"><a href="${esc(ig)}" target="_blank" rel="noopener">Instagram에서 보기</a></blockquote></div>`;
+    const src = embedSrc(it.url);
+    return src
+      ? `<div class="wide ${sizeClass(it, 's-full')} reveal"${ratioOf(it) ? ` style="--r:${ratioOf(it)}"` : ''}><iframe src="${esc(src)}" title="video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+      : `<div class="wide s-full reveal"><span class="ph">영상 주소를 확인해주세요 (YouTube · Vimeo · Instagram)</span></div>`;
   }
   const r = ratioOf(it);
   return `<div class="${sizeClass(it, 'auto')}${r ? ' fixed' : ''} reveal"${r ? ` style="--r:${r}"` : ''}>${mediaTag(it.src, it.type, it.type === 'video' && it.controls)}</div>`;
@@ -798,7 +869,9 @@ const cardHTML = p => `
 
 function renderWorks() {
   document.getElementById('grid').innerHTML = projects.map(cardHTML).join('');
-  const types = [...new Set(projects.map(p => p.type).filter(Boolean))];
+  // 관리자에서 정한 분류 순서대로 (프로젝트가 있는 분류만), 목록에 없는 분류는 뒤에
+  const used = new Set(projects.map(p => p.type).filter(Boolean));
+  const types = [...new Set([...categories.filter(t => used.has(t)), ...used])];
   const filters = document.getElementById('filters');
   filters.innerHTML = `<button class="on" data-f="all">All projects</button>` + types.map(t => `<button data-f="${esc(t)}">${esc(t)}</button>`).join('');
   const buttons = filters.querySelectorAll('button');
@@ -819,7 +892,7 @@ function renderDetail(slug) {
     ['Project Name', p.name], ['Client', p.client || '—'],
     ['Category', p.type], ['Role', p.role || '—'], ['Year', p.year],
   ];
-  const items = (p.gallery || []).map(normItem).filter(Boolean);
+  const items = (p.gallery || []).flatMap(expandItem).map(normItem).filter(Boolean);
   const gallery = (items.length ? items : Array(6).fill(null)).map(galleryCell).join('');
   const i = projects.indexOf(p);
   const similar = projects.length > 1
@@ -843,6 +916,7 @@ function renderDetail(slug) {
     </section>` : ''}`;
   observe(detail);
   parallax();
+  loadInstagram(detail);
   markTall(detail);
   return true;
 }
@@ -861,15 +935,16 @@ function markTall(root) {
   });
 }
 
-// Instagram embed 화면이 알려주는 실제 높이(MEASURE)에 맞춰 iframe 높이를 조절 (화면 폭이 바뀌어도 다시 알려줌)
-addEventListener('message', e => {
-  if (!/^https:\/\/(www\.)?instagram\.com$/.test(e.origin)) return;
-  let d = e.data;
-  if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { return; } }
-  const h = d && d.type === 'MEASURE' && d.details ? Math.round(+d.details.height) : 0;
-  if (!(h > 100 && h < 5000)) return;
-  document.querySelectorAll('#detail iframe.ig-frame').forEach(f => { if (f.contentWindow === e.source) f.style.height = h + 'px'; });
-});
+// Instagram 릴스·게시물 넣기 (Instagram 공식 embed.js 가 영상 비율에 맞춰 크기를 잡아줌)
+function loadInstagram(root) {
+  if (!root.querySelector('.instagram-media')) return;
+  if (window.instgrm) return window.instgrm.Embeds.process();
+  if (document.getElementById('ig-embed')) return;
+  const sc = document.createElement('script');
+  sc.id = 'ig-embed'; sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
+  sc.onload = () => window.instgrm && window.instgrm.Embeds.process();
+  document.body.appendChild(sc);
+}
 
 // 이미지가 스크롤에 따라 천천히 움직이는 효과
 function parallax() {
@@ -915,8 +990,11 @@ const FALLBACK_CONTACT = {
     }
   ],
   "touch_label": "Get in touch",
-  "email": "makeitworth.design@gmail.com",
-  "phone": ""
+  "touch": [
+    { "name": "makeitworth.design@gmail.com", "url": "" }
+  ],
+  "show_form": true,
+  "email": "makeitworth.design@gmail.com"
 };
 let CONTACT = FALLBACK_CONTACT;
 async function loadJSON(path, fallback) {
@@ -935,30 +1013,80 @@ const safeUrl = u => {
   if (/^[\w.+-]+@[\w.-]+$/.test(u)) return 'mailto:' + u;
   return 'https://' + u.replace(/^\/+/, '');
 };
+// 이름·주소로 링크 만들기: 주소가 없으면 이메일/전화번호는 자동으로 링크
+const phoneRe = /^\+?[\d\s().-]{7,}$/;
+const autoHref = (name, url) => {
+  url = String(url || '').trim(); name = String(name || '').trim();
+  if (url) return phoneRe.test(url) ? 'tel:' + url.replace(/[^\d+]/g, '') : safeUrl(url);
+  if (/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(name)) return 'mailto:' + name;
+  if (phoneRe.test(name)) return 'tel:' + name.replace(/[^\d+]/g, '');
+  return '';
+};
+const linkHTML = (name, url, tag) => {
+  const href = autoHref(name, url), t = esc(name);
+  if (!href) return tag ? `<${tag}>${t}</${tag}>` : `<span>${t}</span>`;
+  const ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : '';
+  const a = `<a href="${esc(href)}"${ext}>${t}</a>`;
+  return tag ? `<${tag}>${a}</${tag}>` : a;
+};
+const named = arr => (Array.isArray(arr) ? arr : []).map(x => typeof x === 'string' ? { name: x } : x).filter(x => x && String(x.name || '').trim());
+
 function renderContact(c) {
-  CONTACT = Object.assign({}, FALLBACK_CONTACT, c);
-  const f = Object.assign({}, FALLBACK_CONTACT.form, c.form);
-  const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t || ''; };
-  set('c-title', CONTACT.title);
-  set('c-intro', CONTACT.intro);
-  set('c-section-label', CONTACT.section_label);
-  set('c-socials-label', CONTACT.socials_label);
-  set('c-touch-label', CONTACT.touch_label);
-  set('c-button', f.button);
-  document.getElementById('c-name').placeholder = f.name;
-  document.getElementById('c-email').placeholder = f.email;
-  document.getElementById('c-message').placeholder = f.message;
-  const link = (href, text, ext) => href ? `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(text)}</a>` : '';
-  document.getElementById('c-socials').innerHTML = (CONTACT.socials || [])
-    .filter(x => x && x.name).map(x => link(safeUrl(x.url), x.name, true)).join('');
-  document.getElementById('c-touch').innerHTML =
-    (CONTACT.email ? link('mailto:' + CONTACT.email, CONTACT.email) : '') +
-    (CONTACT.phone ? link('tel:' + String(CONTACT.phone).replace(/[^\d+]/g, ''), CONTACT.phone) : '');
+  // 파일에서 읽은 내용을 그대로 씀 (지운 글자는 화면에서도 사라짐)
+  c = c && typeof c === 'object' ? c : FALLBACK_CONTACT;
+  CONTACT = c;
+  const f = c.form || {};
+  const $ = id => document.getElementById(id);
+  const set = (id, t) => { const el = $(id); el.textContent = t || ''; el.hidden = !t; };
+  set('c-title', c.title);
+  set('c-intro', c.intro);
+  set('c-section-label', c.section_label);
+  set('c-socials-label', c.socials_label);
+  set('c-touch-label', c.touch_label);
+  $('c-button').textContent = f.button || 'Submit';
+  $('c-name').placeholder = f.name || '';
+  $('c-email').placeholder = f.email || '';
+  $('c-message').placeholder = f.message || '';
+  const showForm = c.show_form !== false;
+  $('contact-form').hidden = !showForm;
+  $('contact-form').parentNode.hidden = !showForm && !c.intro;
+  const socials = named(c.socials);
+  $('c-socials').innerHTML = socials.map(x => linkHTML(x.name, x.url)).join('');
+  // 연락처 목록 (예전 파일이면 이메일·전화번호로 만들기)
+  const touch = Array.isArray(c.touch) ? named(c.touch) : [c.email, c.phone].filter(Boolean).map(v => ({ name: v }));
+  $('c-touch').innerHTML = touch.map(x => linkHTML(x.name, x.url)).join('');
+  $('c-socials').parentNode.hidden = !socials.length && !c.socials_label;
+  $('c-touch').parentNode.hidden = !touch.length && !c.touch_label;
+  $('c-socials').closest('section').hidden = !socials.length && !touch.length && !c.section_label && !c.socials_label && !c.touch_label;
   // 사이트 곳곳의 이메일 주소도 같이 바꾸기
-  if (CONTACT.email) {
-    document.querySelectorAll('[data-email]').forEach(a => { a.href = 'mailto:' + CONTACT.email; a.textContent = CONTACT.email; });
-    document.querySelectorAll('[data-email-href]').forEach(a => { a.href = 'mailto:' + CONTACT.email; });
+  if (c.email) {
+    document.querySelectorAll('[data-email]').forEach(a => { a.href = 'mailto:' + c.email; a.textContent = c.email; });
+    document.querySelectorAll('[data-email-href]').forEach(a => { a.href = 'mailto:' + c.email; });
   }
+}
+
+// ===== 아래쪽 공통 영역 (메인 · Info · Contact), content/footer.json =====
+const FALLBACK_FOOTER = { closing_text: '가치를 만들다\nmake it worth', closing_email: true, logo: 'miw design®', footer_email: true, copyright: '© 2026' };
+function renderFooter(d) {
+  const F = d && typeof d === 'object' ? d : FALLBACK_FOOTER;
+  const hasMail = !!(CONTACT && CONTACT.email);
+  document.querySelectorAll('[data-closing]').forEach(sec => {
+    const text = String(F.closing_text || '').trim();
+    sec.querySelector('[data-closing-text]').innerHTML = esc(text).replace(/\n/g, '<br>');
+    sec.querySelector('[data-closing-text]').hidden = !text;
+    const showMail = F.closing_email !== false && hasMail;
+    sec.querySelector('[data-closing-mail]').hidden = !showMail;
+    sec.hidden = !text && !showMail;
+  });
+  document.querySelectorAll('[data-foot]').forEach(ft => {
+    const logo = String(F.logo || '');
+    const lg = ft.querySelector('[data-foot-logo]');
+    lg.innerHTML = esc(logo).replace(/®/g, '<sup>®</sup>');
+    lg.style.visibility = logo ? '' : 'hidden';
+    ft.querySelector('[data-foot-mail]').style.visibility = F.footer_email !== false && hasMail ? '' : 'hidden';
+    const cp = ft.querySelector('[data-foot-copy]');
+    cp.textContent = F.copyright || '';
+  });
 }
 
 // Contact 양식 보내기: Netlify에 올린 사이트면 Netlify Forms로, 아니면 메일 앱으로
@@ -991,13 +1119,15 @@ function route() {
   const slug = h.startsWith('#works/') ? h.slice(7) : '';
   const ok = works && slug && renderDetail(slug);
   const contact = h === '#contact';
-  document.getElementById('home').hidden = works || contact;
+  const info = h === '#info';
+  document.getElementById('home').hidden = works || contact || info;
   document.getElementById('contact').hidden = !contact;
+  document.getElementById('info').hidden = !info;
   document.getElementById('works').hidden = !works;
   document.getElementById('list').hidden = !!ok;
   document.getElementById('detail').hidden = !ok;
   const p = ok && projects.find(x => x.slug === slug);
-  document.title = p ? p.name + ' - miw design' : works ? 'Works - miw design' : contact ? 'Contact - miw design' : 'make it worth';
+  document.title = p ? p.name + ' - miw design' : works ? 'Works - miw design' : contact ? 'Contact - miw design' : info ? 'Info - miw design' : 'make it worth';
   // 주소(#works 등)와 같은 id 로 브라우저가 스스로 내려가는 것을 막고 맨 위에서 시작
   window.scrollTo(0, 0);
   requestAnimationFrame(() => window.scrollTo(0, 0));
@@ -1014,9 +1144,128 @@ document.getElementById('form').addEventListener('submit', e => {
   location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Project inquiry from ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
 });
 
+// ===== Info 페이지 (content/info.json) =====
+const FALLBACK_INFO = {
+  "title": "Collaborated with brands like Gucci, Prada, Louis Vuitton, and Balenciaga.",
+  "image": "https://framerusercontent.com/images/WUwqS0wybiVkJMA5zKMXZ2zDKo.jpg",
+  "who_label": "Who I am",
+  "who": "A passionate UI/UX designer who loves crafting beautiful and user-friendly digital experiences.\n\nWith a keen eye for design and a love for problem-solving, I create intuitive interfaces that make users feel right at home.",
+  "services_label": "Services",
+  "services": [
+    {
+      "name": "Art Direction"
+    },
+    {
+      "name": "Digital Brand Identity"
+    },
+    {
+      "name": "Web Design"
+    },
+    {
+      "name": "Framer Development"
+    }
+  ],
+  "clients_label": "Clients",
+  "clients": [
+    {
+      "name": "Louis Vuitton"
+    },
+    {
+      "name": "Ralph Lauren"
+    },
+    {
+      "name": "Framer"
+    },
+    {
+      "name": "Contra"
+    },
+    {
+      "name": "Dribbble"
+    },
+    {
+      "name": "Nike"
+    }
+  ],
+  "awards_label": "Awards",
+  "awards_intro": "Honored by leading design platforms for outstanding creativity, innovation, and user experience.",
+  "awards": [
+    {
+      "platform": "Awwwards",
+      "title": "STD",
+      "project": "Lumière Studio",
+      "year": "2022"
+    },
+    {
+      "platform": "Webby Awards",
+      "title": "Best UX Design Nominee",
+      "project": "Noir",
+      "year": "2023"
+    },
+    {
+      "platform": "FWA",
+      "title": "Innovation & UI Excellence",
+      "project": "Horizon Interactive",
+      "year": "2023"
+    },
+    {
+      "platform": "FWA",
+      "title": "Cutting Edge Award",
+      "project": "Velvet Concept Store",
+      "year": "2023"
+    },
+    {
+      "platform": "Behance",
+      "title": "Featured in Interaction Design",
+      "project": "Minimal Mode",
+      "year": "2024"
+    },
+    {
+      "platform": "Dribbble",
+      "title": "Editor’s Pick for Web Design",
+      "project": "Studio Nouveau",
+      "year": "2025"
+    }
+  ]
+};
+function renderInfo(d) {
+  // 파일에서 읽은 내용을 그대로 씀 (지운 글자는 화면에서도 사라짐)
+  const I = d && typeof d === 'object' ? d : FALLBACK_INFO;
+  const $ = id => document.getElementById(id);
+  const set = (id, t) => { const el = $(id); el.textContent = t || ''; el.hidden = !t; };
+  set('i-title', I.title);
+  $('i-hero').innerHTML = mediaTag(I.image);
+  $('i-hero').hidden = !I.image;
+  // 한 칸(제목 + 내용)을 채우고, 둘 다 비면 그 칸을 통째로 숨김
+  // 제목만 비우면 자리는 남겨서 내용이 오른쪽 칸에 그대로 있게 함
+  const row = (labelId, label, has) => { const el = $(labelId); el.textContent = label || ''; el.hidden = false; el.style.visibility = label ? '' : 'hidden'; el.parentNode.hidden = !label && !has; };
+  $('i-who').innerHTML = paras(I.who);
+  const wl = named(I.who_links);
+  $('i-who-links').innerHTML = wl.map(x => linkHTML(x.name, x.url)).join('');
+  row('i-who-label', I.who_label, !!(I.who || wl.length));
+  const sv = named(I.services), cl = named(I.clients);
+  $('i-services').innerHTML = sv.map(x => linkHTML(x.name, x.url, 'li')).join('');
+  $('i-clients').innerHTML = cl.map(x => linkHTML(x.name, x.url, 'li')).join('');
+  row('i-services-label', I.services_label, sv.length);
+  row('i-clients-label', I.clients_label, cl.length);
+  set('i-awards-intro', I.awards_intro);
+  const aw = (Array.isArray(I.awards) ? I.awards : []).filter(a => a && (a.platform || a.title || a.project || a.year));
+  $('i-awards').innerHTML = aw.map(a => {
+    const cells = `<span>${esc(a.platform)}</span><span>${esc(a.title)}</span><span>${esc(a.project)}</span><span>${esc(a.year)}</span>`;
+    const href = a.url ? autoHref('', a.url) : '';
+    return href ? `<a class="i-award" href="${esc(href)}" target="_blank" rel="noopener">${cells}</a>` : `<div class="i-award">${cells}</div>`;
+  }).join('');
+  $('i-awards').hidden = !aw.length;
+  row('i-awards-label', I.awards_label, !!(aw.length || I.awards_intro));
+}
+
 // ===== 시작 =====
-Promise.all([loadProjects(), loadJSON('content/contact.json', FALLBACK_CONTACT)]).then(([list, contact]) => {
-  renderContact(contact || {});
+let categories = [];
+Promise.all([loadProjects(), loadJSON('content/contact.json', FALLBACK_CONTACT), loadJSON('content/categories.json', null), loadJSON('content/info.json', FALLBACK_INFO), loadJSON('content/footer.json', FALLBACK_FOOTER)]).then(([list, contact, cats, info, footer]) => {
+  renderContact(contact);
+  renderInfo(info);
+  renderFooter(footer);
+  observe(document.getElementById('info'));
+  categories = ((cats && cats.categories) || []).map(c => String((c && c.name) || c || '').trim()).filter(Boolean);
   projects = makeSlugs(list.filter(p => p && p.name));
   renderHome();
   renderWorks();

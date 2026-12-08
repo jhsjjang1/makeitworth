@@ -44,15 +44,12 @@
       var k = m[1].toLowerCase(); k = k === 'p' || k === 'tv' ? k : 'reel';
       return 'https://www.instagram.com/' + k + '/' + m[2] + '/';
     };
-    // YouTube · Vimeo 주소 → { src, vertical } (사이트와 같은 규칙)
-    var videoEmbed = function (url) {
+    var embedSrc = function (url) {
       var u = String(url || '').trim();
-      var m = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([\w-]{6,})/i);
-      if (m) return { src: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0&playsinline=1', vertical: /\/shorts\//i.test(u) };
-      m = u.match(/vimeo\.com\/(?:.*?\/)?(\d{5,})(?:\/([\da-f]{6,}))?/i);
-      if (!m) return null;
-      var hash = m[2] || (u.match(/[?&]h=([\da-f]+)/i) || [])[1];
-      return { src: 'https://player.vimeo.com/video/' + m[1] + '?dnt=1' + (hash ? '&h=' + hash : ''), vertical: false };
+      var m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,})/);
+      if (m) return 'https://www.youtube-nocookie.com/embed/' + m[1] + '?rel=0';
+      m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      return m ? 'https://player.vimeo.com/video/' + m[1] : '';
     };
     var SIZES = ['third', 'half', 'full'];
     var SIZE_NAME = { auto: '자동', third: '한 줄에 3장', half: '한 줄에 2장', full: '한 줄 전체' };
@@ -78,16 +75,14 @@
       var size = SIZES.indexOf(it.size) > -1 ? it.size : 'auto';
       var tag = function (kind) { return h('span', { className: 'tag' }, kind + ' · ' + SIZE_NAME[size]); };
       var src = it.src || it.url || '';
-      var link = it.type === 'embed' || /^https?:\/\//i.test(src) && (videoEmbed(src) || igLink(src));
+      var link = it.type === 'embed' || /^https?:\/\//i.test(src) && (embedSrc(src) || igLink(src));
       if (link) {
         var url = it.url || src, ig = igLink(url);
         if (ig) return h('div', { key: i, className: 'ig ' + (size === 'auto' ? 'tall' : 's-' + size) }, tag('Instagram'),
-          h('iframe', { src: ig + 'embed/', title: 'instagram', loading: 'lazy', scrolling: 'no' }));
-        var e = videoEmbed(url);
-        var r = e && e.vertical && (!it.ratio || it.ratio === '16/9') ? '9 / 16' : ratioOf(it.ratio) || '16 / 9';
-        var auto = e && e.vertical ? 'tall' : 's-full';
-        return h('div', { key: i, className: 'wide ' + (size === 'auto' ? auto : 's-' + size), style: { aspectRatio: r } }, tag('영상 링크'),
-          e ? h('iframe', { src: e.src, title: 'video', allowFullScreen: true, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' }) : h('div', { className: 'miss', style: { position: 'absolute', inset: 0, aspectRatio: 'auto' } }, '영상 주소를 확인해주세요'));
+          h('iframe', { src: ig + 'embed/', title: 'instagram', loading: 'lazy' }));
+        var e = embedSrc(url), r = ratioOf(it.ratio) || '16 / 9';
+        return h('div', { key: i, className: 'wide ' + (size === 'auto' ? 's-full' : 's-' + size), style: { aspectRatio: r } }, tag('영상 링크'),
+          e ? h('iframe', { src: e, title: 'video', allowFullScreen: true }) : h('div', { className: 'miss', style: { position: 'absolute', inset: 0, aspectRatio: 'auto' } }, '영상 주소를 확인해주세요'));
       }
       var video = it.type === 'video' || (!it.type && isVideo(src));
       var url2 = src ? asset(src) : '';
@@ -108,7 +103,11 @@
           list.map(function (p, n) {
             var cover = Array.isArray(p.cover) ? p.cover[0] : p.cover;
             var csrc = cover && (cover.src || (typeof cover === 'string' ? cover : ''));
-            var gal = (p.gallery || []).map(function (it) { return typeof it === 'string' ? { src: it } : it; });
+            var gal = [];
+            (p.gallery || []).forEach(function (it) {
+              if (it && it.type === 'images') [].concat(it.srcs || []).forEach(function (src) { if (src) gal.push({ type: 'image', src: src, size: it.size, ratio: it.ratio }); });
+              else gal.push(typeof it === 'string' ? { src: it } : it);
+            });
             return h('section', { key: n, className: 'pv-proj' },
               h('h2', null, p.name || '(이름 없음)'),
               h('p', { className: 'pv-meta' }, [p.type, p.year].filter(Boolean).join(' · ')),
@@ -120,6 +119,95 @@
       }
     });
     CMS.registerPreviewTemplate('projects', ProjectsPreview);
+  })();
+
+  // ===== '이미지 여러 장' 입력칸: 끌어다 놓거나 한 번에 여러 장 고르기 =====
+  (function () {
+    var h = window.h, createClass = window.createClass;
+    var css = document.createElement('style');
+    css.textContent = [
+      '.mi-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;padding:20px;border:2px dashed #b8bfcc;border-radius:8px;background:#f7f8fa;color:#4a5160;font-size:14px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}',
+      '.mi-drop:hover,.mi-drop.on{background:#eaf2ff;border-color:#3a69c7;color:#3a69c7}',
+      '.mi-drop b{font-size:15px}.mi-drop small{color:#8a91a0;font-size:12px}',
+      '.mi-drop.busy{cursor:progress;opacity:.75}',
+      '.mi-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}',
+      '.mi-item{position:relative;background:#f3f3f3;border-radius:6px;overflow:hidden}',
+      '.mi-item img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}',
+      '.mi-num{position:absolute;left:4px;top:4px;font-size:11px;padding:2px 5px;border-radius:3px;background:rgba(0,0,0,.6);color:#fff}',
+      '.mi-bar{display:flex;justify-content:space-between;padding:4px}',
+      '.mi-bar button{border:0;background:#fff;border-radius:4px;width:28px;height:24px;cursor:pointer;font-size:12px;color:#333}',
+      '.mi-bar button:hover{background:#3a69c7;color:#fff}.mi-bar button:disabled{opacity:.3;cursor:default;background:#fff;color:#333}',
+      '.mi-bar .x:hover{background:#d33}'
+    ].join('');
+    document.head.appendChild(css);
+
+    var toArr = function (v) { return !v ? [] : v.toJS ? v.toJS() : Array.isArray(v) ? v.slice() : [v]; };
+
+    var MultiImageControl = createClass({
+      getInitialState: function () { return { over: false, busy: false, msg: '' }; },
+      list: function () { return toArr(this.props.value).filter(Boolean); },
+      set: function (arr) { this.props.onChange(arr); },
+      pick: function () { if (!this.state.busy && this.input) this.input.click(); },
+      upload: function (files) {
+        var self = this;
+        files = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|avif|svg)$/i.test(f.name); });
+        if (!files.length) { this.setState({ msg: '이미지 파일만 올릴 수 있어요.' }); return; }
+        var list = this.list(), i = 0;
+        this.setState({ busy: true, msg: '' });
+        var next = function () {
+          if (i >= files.length) { self.setState({ busy: false, msg: files.length + '장을 넣었어요. 위에서 \'게시\'를 눌러야 사이트에 반영돼요.' }); return; }
+          var f = files[i++];
+          self.setState({ msg: '올리는 중… ' + i + ' / ' + files.length + ' (' + f.name + ')' });
+          Promise.resolve(self.props.onPersistMedia(f, { field: self.props.field })).then(function (res) {
+            var m = res && res.payload; m = m && m.file && m.file.path ? m.file : m;
+            var path = m && m.path;
+            if (!path) return;
+            path = String(path).replace(/^\/+/, '');
+            list = list.concat('/' + path);
+            self.set(list);
+          }).catch(function (e) { console.error(e); }).then(next);
+        };
+        next();
+      },
+      move: function (i, d) {
+        var a = this.list(), j = i + d;
+        if (j < 0 || j >= a.length) return;
+        var t = a[i]; a[i] = a[j]; a[j] = t; this.set(a);
+      },
+      remove: function (i) { var a = this.list(); a.splice(i, 1); this.set(a); },
+      src: function (p) {
+        try { var a = this.props.getAsset(p, this.props.field); return a ? a.toString() : p; } catch (e) { return p; }
+      },
+      render: function () {
+        var self = this, list = this.list(), st = this.state;
+        var stop = function (e) { e.preventDefault(); e.stopPropagation(); };
+        return h('div', { className: this.props.classNameWrapper, style: { padding: '16px' } },
+          h('div', {
+            className: 'mi-drop' + (st.over ? ' on' : '') + (st.busy ? ' busy' : ''),
+            onClick: this.pick,
+            onDragEnter: function (e) { stop(e); self.setState({ over: true }); },
+            onDragOver: function (e) { stop(e); if (!st.over) self.setState({ over: true }); },
+            onDragLeave: function (e) { stop(e); self.setState({ over: false }); },
+            onDrop: function (e) { stop(e); self.setState({ over: false }); if (!st.busy) self.upload(e.dataTransfer.files); }
+          },
+            h('b', null, st.busy ? '올리는 중…' : '여기로 이미지를 끌어다 놓거나, 눌러서 고르세요'),
+            h('small', null, st.msg || '여러 장을 한 번에 고를 수 있어요 (Ctrl 또는 Shift 누르고 선택)'),
+            h('input', { type: 'file', accept: 'image/*', multiple: true, style: { display: 'none' }, ref: function (el) { self.input = el; },
+              onChange: function (e) { var f = e.target.files; self.upload(f); e.target.value = ''; } })
+          ),
+          list.length ? h('div', { className: 'mi-list' }, list.map(function (p, i) {
+            return h('div', { key: p + i, className: 'mi-item', title: p },
+              h('img', { src: self.src(p), alt: '' }),
+              h('span', { className: 'mi-num' }, i + 1),
+              h('div', { className: 'mi-bar' },
+                h('button', { type: 'button', title: '앞으로', disabled: i === 0, onClick: function () { self.move(i, -1); } }, '◀'),
+                h('button', { type: 'button', className: 'x', title: '빼기', onClick: function () { self.remove(i); } }, '✕'),
+                h('button', { type: 'button', title: '뒤로', disabled: i === list.length - 1, onClick: function () { self.move(i, 1); } }, '▶')));
+          })) : null
+        );
+      }
+    });
+    CMS.registerWidget('images', MultiImageControl);
   })();
   </script>
 </body>
