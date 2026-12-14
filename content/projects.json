@@ -662,6 +662,18 @@
           ]
         },
         {
+          "type": "images",
+          "size": "auto",
+          "ratio": "original",
+          "srcs": [
+            "/images/uploads/용답점1.png",
+            "/images/uploads/용답점2.png",
+            "/images/uploads/용답점3.png",
+            "/images/uploads/용답점4.png",
+            "/images/uploads/용답점5.png"
+          ]
+        },
+        {
           "type": "embed",
           "size": "auto",
           "ratio": "9/16",
