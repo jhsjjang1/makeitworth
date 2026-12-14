@@ -788,6 +788,29 @@
           ]
         }
       ]
+    },
+    {
+      "year": "2026",
+      "name": "Banner(배너)",
+      "type": "Contents",
+      "cover": [
+        {
+          "type": "image",
+          "src": "/images/uploads/image3.png"
+        }
+      ],
+      "gallery": [
+        {
+          "type": "images",
+          "size": "full",
+          "ratio": "original",
+          "srcs": [
+            "/images/uploads/image3.png",
+            "/images/uploads/image2.png",
+            "/images/uploads/image1.png"
+          ]
+        }
+      ]
     }
   ]
 }
