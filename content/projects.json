@@ -657,6 +657,36 @@
           ]
         }
       ]
+    },
+    {
+      "year": "2026",
+      "name": "부산웰니스관광",
+      "type": "Contents",
+      "cover": [
+        {
+          "type": "image",
+          "src": "/images/uploads/20261214_195859.jpg"
+        }
+      ],
+      "client": "부산웰니스관광",
+      "role": "contents card news design",
+      "gallery": [
+        {
+          "type": "images",
+          "size": "auto",
+          "ratio": "original",
+          "srcs": [
+            "/images/uploads/웰니스18.jpg",
+            "/images/uploads/웰니스17.jpg",
+            "/images/uploads/웰니스16.jpg",
+            "/images/uploads/웰니스15.jpg",
+            "/images/uploads/웰니스14.jpg",
+            "/images/uploads/웰니스13.jpg",
+            "/images/uploads/웰니스12.jpg",
+            "/images/uploads/웰니스1.jpg"
+          ]
+        }
+      ]
     }
   ]
 }
