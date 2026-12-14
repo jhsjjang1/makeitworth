@@ -676,14 +676,28 @@
           "size": "auto",
           "ratio": "original",
           "srcs": [
-            "/images/uploads/웰니스18.jpg",
-            "/images/uploads/웰니스17.jpg",
-            "/images/uploads/웰니스16.jpg",
-            "/images/uploads/웰니스15.jpg",
-            "/images/uploads/웰니스14.jpg",
-            "/images/uploads/웰니스13.jpg",
+            "/images/uploads/웰니스1.jpg",
             "/images/uploads/웰니스12.jpg",
-            "/images/uploads/웰니스1.jpg"
+            "/images/uploads/웰니스13.jpg",
+            "/images/uploads/웰니스14.jpg",
+            "/images/uploads/웰니스15.jpg",
+            "/images/uploads/웰니스16.jpg",
+            "/images/uploads/웰니스17.jpg",
+            "/images/uploads/웰니스18.jpg"
+          ]
+        },
+        {
+          "type": "images",
+          "size": "auto",
+          "ratio": "original",
+          "srcs": [
+            "/images/uploads/동래구1.jpg",
+            "/images/uploads/동래구12.jpg",
+            "/images/uploads/동래구14.jpg",
+            "/images/uploads/동래구15.jpg",
+            "/images/uploads/동래구16.jpg",
+            "/images/uploads/동래구17.jpg",
+            "/images/uploads/동래구18.jpg"
           ]
         }
       ]
