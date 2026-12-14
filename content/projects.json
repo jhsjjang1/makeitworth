@@ -760,6 +760,34 @@
           ]
         }
       ]
+    },
+    {
+      "year": "2026",
+      "name": "Prowin(프로윈)",
+      "type": "Contents",
+      "cover": [
+        {
+          "type": "image",
+          "src": "/images/uploads/프로윈.jpg"
+        }
+      ],
+      "client": "https://www.instagram.com/prowin1999?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==",
+      "gallery": [
+        {
+          "type": "images",
+          "size": "auto",
+          "ratio": "original",
+          "srcs": [
+            "/images/uploads/프로윈1.png",
+            "/images/uploads/프로윈2.png",
+            "/images/uploads/프로윈3.png",
+            "/images/uploads/프로윈4.png",
+            "/images/uploads/프로윈5.png",
+            "/images/uploads/프로윈6.png",
+            "/images/uploads/프로윈7.png"
+          ]
+        }
+      ]
     }
   ]
 }
