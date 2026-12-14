@@ -319,16 +319,40 @@
       ]
     },
     {
-      "name": "Beyond the Trails",
+      "name": "Blog Skin",
       "client": "",
       "about": "",
-      "gallery": [],
+      "gallery": [
+        {
+          "type": "images",
+          "size": "full",
+          "ratio": "original",
+          "srcs": [
+            "/images/uploads/무궁화정육식당_리디자인.png",
+            "/images/uploads/석촌칼국수보리밥_리디자인.png",
+            "/images/uploads/영동그집_디자인스킨.png",
+            "/images/uploads/온누리_디자인스킨.png",
+            "/images/uploads/우슴-광화문점.png",
+            "/images/uploads/육목원.png",
+            "/images/uploads/진정한-족발.png",
+            "/images/uploads/케아.png",
+            "/images/uploads/필살쪽갈비5.png",
+            "/images/uploads/한비0.png",
+            "/images/uploads/블로그스킨6.png",
+            "/images/uploads/블로그스킨5.png",
+            "/images/uploads/블로그스킨4.png",
+            "/images/uploads/블로그스킨3.png",
+            "/images/uploads/블로그스킨2.png",
+            "/images/uploads/블로그스킨1.png"
+          ]
+        }
+      ],
       "problems": "",
-      "role": "Branding",
+      "role": "Blog skin design",
       "cover": [
         {
           "type": "image",
-          "src": "https://framerusercontent.com/images/96e8mgrVbDnDGwRBEHgsnsokvQ.jpg"
+          "src": "/images/uploads/20261214_195359.jpg"
         }
       ],
       "solutions": "",
