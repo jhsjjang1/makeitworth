@@ -2,7 +2,7 @@
   "title": "A designer who combines design and technology to create new visual experiences, solutions, and directions.",
   "image": "https://framerusercontent.com/images/WUwqS0wybiVkJMA5zKMXZ2zDKo.jpg",
   "who_label": "Who I am",
-  "who": "> 단순히 보기 좋은 결과물에 그치지 않고, 사용자에게 직관적이고 즐거운 경험을 제공하는 것을 목표로 합니다.\n> 웹·앱 UI/UX 디자인, 브랜딩, 비주얼 아트워크뿐만 아니라 영상편집, AI 기반의 영상 작업과 이미지 제작에도 강점을 가지고 있습니다. 최신 AI 툴을 활용하여 효율적이고 창의적인 콘텐츠를 제작하며, 디자인과 기술의 경계를 넘나드는 작업을 이어가고 있습니다.",
+  "who": "단순히 보기 좋은 결과물에 그치지 않고, 사용자에게 직관적이고 즐거운 경험을 제공하는 것을 목표로 합니다.\n웹·앱 UI/UX 디자인, 브랜딩, 비주얼 아트워크뿐만 아니라 영상편집, AI 기반의 영상 작업과 이미지 제작에도 강점을 가지고 있습니다. 최신 AI 툴을 활용하여 효율적이고 창의적인 콘텐츠를 제작하며, 디자인과 기술의 경계를 넘나드는 작업을 이어가고 있습니다.",
   "who_links": [],
   "services_label": "Services",
   "services": [
@@ -89,15 +89,17 @@
     },
     {
       "platform": "건국대학교 시각영상디자인학과 졸업",
-      "year": "2025"
+      "year": "2025",
+      "title": "졸업"
     },
     {
-      "platform": "건국대학교 시각영상디자인학과 졸업준비위원회 홍보팀",
-      "year": "2024"
+      "platform": "건국대학교 시각영상디자인학과 졸업준비위원회 ",
+      "year": "2024",
+      "title": "홍보팀"
     },
     {
       "platform": "건국대학교 시각영상디자인학과 편입",
-      "title": "",
+      "title": "편입학",
       "project": "",
       "year": "2023",
       "url": ""
