@@ -2,7 +2,7 @@
   "projects": [
     {
       "year": "2026",
-      "name": "soohyo/Short-form",
+      "name": "수효텔(유튜브 숏폼)",
       "type": "Video",
       "cover": [
         {
@@ -113,7 +113,7 @@
     },
     {
       "year": "2026",
-      "name": "soohyo/Long-form",
+      "name": "수효텔(유튜브 롱폼)",
       "type": "Video",
       "cover": [
         {
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "name": "Blog Skin",
+      "name": "Blog Skin(홈페이지형 블로그)",
       "client": "",
       "about": "",
       "gallery": [
@@ -360,7 +360,7 @@
       "year": "2025"
     },
     {
-      "name": "top mart",
+      "name": "top mart(탑마트)",
       "client": "https://www.instagram.com/topmart_seowon/",
       "about": "탑마트 인스타그램에 업로드되는 릴스와 카드뉴스를 제작했습니다. 마트의 상품과 소식을 고객의 관심을 끌 수 있는 짧고 직관적인 콘텐츠로 구성하고, 채널에 어울리는 비주얼과 문구로 전달했습니다.",
       "gallery": [
@@ -607,7 +607,7 @@
       "year": "2026"
     },
     {
-      "name": "looup",
+      "name": "looup(루업)",
       "client": "https://www.instagram.com/looup_official/reels/",
       "about": "루업의 제품을 소개하는 AI 기반 릴스 콘텐츠를 제작했습니다.\n노란색과 블랙으로 나뉜 패키지 디자인을 중심으로\n낮과 밤 제품의 차이를 시각적으로 보여주고,\n짧은 영상 안에서 브랜드와 제품 특징이 쉽게 기억되도록 구성하였고,\n제품의 효능과 효과, 그리고 필요한 이유에 대해서\n고객이 쉽게 이해 할 수 있도록 릴스로 제작하여\n시각적인 이해를 도왔습니다.",
       "gallery": [
@@ -695,6 +695,34 @@
     },
     {
       "year": "2026",
+      "name": "Prowin(프로윈)",
+      "type": "Contents",
+      "cover": [
+        {
+          "type": "image",
+          "src": "/images/uploads/프로윈.jpg"
+        }
+      ],
+      "client": "https://www.instagram.com/prowin1999?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==",
+      "gallery": [
+        {
+          "type": "images",
+          "size": "auto",
+          "ratio": "original",
+          "srcs": [
+            "/images/uploads/프로윈1.png",
+            "/images/uploads/프로윈2.png",
+            "/images/uploads/프로윈3.png",
+            "/images/uploads/프로윈4.png",
+            "/images/uploads/프로윈5.png",
+            "/images/uploads/프로윈6.png",
+            "/images/uploads/프로윈7.png"
+          ]
+        }
+      ]
+    },
+    {
+      "year": "2026",
       "name": "부산경제진흥원",
       "type": "Contents",
       "cover": [
@@ -757,34 +785,6 @@
             "/images/uploads/동래구16.jpg",
             "/images/uploads/동래구17.jpg",
             "/images/uploads/동래구18.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "year": "2026",
-      "name": "Prowin(프로윈)",
-      "type": "Contents",
-      "cover": [
-        {
-          "type": "image",
-          "src": "/images/uploads/프로윈.jpg"
-        }
-      ],
-      "client": "https://www.instagram.com/prowin1999?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==",
-      "gallery": [
-        {
-          "type": "images",
-          "size": "auto",
-          "ratio": "original",
-          "srcs": [
-            "/images/uploads/프로윈1.png",
-            "/images/uploads/프로윈2.png",
-            "/images/uploads/프로윈3.png",
-            "/images/uploads/프로윈4.png",
-            "/images/uploads/프로윈5.png",
-            "/images/uploads/프로윈6.png",
-            "/images/uploads/프로윈7.png"
           ]
         }
       ]
