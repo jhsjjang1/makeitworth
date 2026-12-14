@@ -26,28 +26,36 @@
   "clients_label": "Clients",
   "clients": [
     {
-      "name": "Louis Vuitton",
-      "url": ""
+      "name": "serkan(세르칸)",
+      "url": "https://www.instagram.com/iamtheserkan/"
     },
     {
-      "name": "Ralph Lauren",
-      "url": ""
+      "name": "Looup",
+      "url": "https://www.instagram.com/looup_official/"
     },
     {
-      "name": "Framer",
-      "url": ""
+      "name": "tobby(토비)",
+      "url": "https://coreshot.co.kr/?_cus_ad_inf=157802987.1797244472"
     },
     {
-      "name": "Contra",
-      "url": ""
+      "name": "그루누이(캐치프로그)",
+      "url": "https://catchfrog.ai/?utm_source=threads&utm_medium=organic_social&utm_content=groonui&fbclid=ZgZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZA8yMzgyNjAxMTg2OTczNjcAQ6jGFwFKCOi7ZhhgcPQW89jSdTFkU2XVt9itrz12VBY8FabUikQRIZhsg2ifW_xTWQ_aem_g3apgJgPN5mqDdE4X1nGiQ"
     },
     {
-      "name": "Dribbble",
-      "url": ""
+      "name": "size of(사이즈오브)",
+      "url": "https://www.instagram.com/sizeof_official/"
     },
     {
-      "name": "Nike",
-      "url": ""
+      "name": "따르릉통신",
+      "url": "https://drrphone.com/"
+    },
+    {
+      "name": "라트로프",
+      "url": "https://www.instagram.com/llatrof_lab/"
+    },
+    {
+      "name": "백년농가",
+      "url": "https://www.instagram.com/centuryfarm_official/"
     }
   ],
   "awards_label": "Awards",
