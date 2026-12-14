@@ -636,6 +636,53 @@
     },
     {
       "year": "2026",
+      "name": "스시백과",
+      "client": "https://www.instagram.com/sushibaekgwa?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==",
+      "type": "Contents",
+      "cover": [
+        {
+          "type": "image",
+          "src": "/images/uploads/스시백과.png"
+        }
+      ],
+      "gallery": [
+        {
+          "type": "images",
+          "size": "auto",
+          "ratio": "original",
+          "srcs": [
+            "/images/uploads/스시백과1.png",
+            "/images/uploads/스시백과2.png",
+            "/images/uploads/스시백과3.png",
+            "/images/uploads/스시백과4.png",
+            "/images/uploads/스시백과6.png",
+            "/images/uploads/스시백과7.png",
+            "/images/uploads/스시백과5.png",
+            "/images/uploads/스시백과8.png"
+          ]
+        },
+        {
+          "type": "embed",
+          "size": "auto",
+          "ratio": "9/16",
+          "url": "https://www.instagram.com/reel/DJqe_UUx_kL/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        },
+        {
+          "type": "embed",
+          "size": "auto",
+          "ratio": "9/16",
+          "url": "https://www.instagram.com/reel/DJa2zzitVwB/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        },
+        {
+          "type": "embed",
+          "size": "auto",
+          "ratio": "9/16",
+          "url": "https://www.instagram.com/reel/DI-vhF8Awh9/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        }
+      ]
+    },
+    {
+      "year": "2026",
       "name": "부산경제진흥원",
       "type": "Contents",
       "cover": [
