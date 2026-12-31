@@ -826,6 +826,83 @@
       "about": "관람자가 손 우산을 만들어 줌으로써 개구리를 보호하여 기쁨을 얻고 작은 개구리를 통해 어쩌면 폭언으로부터 고통받았던 나 스스로에 대한, 또는 타인에 대한 위로를 받도록 하였다. 또한, 손 우산을 만듦으로써 공감과 위로를 얻어내는 공익성 프로젝트로 기획하였다.",
       "problems": "직장 또는 사회의 괴롭힘에서는 폭언과 폭행이 행해지고 있으며, 우리는 상처가 많은 시대를 살고 있다. 많은 사회인이 폭언과 폭행에 대한 경험이 있다는 통계 결과를 이번 전시의 배경으로 삼고, 아무리 힘들고 외로워도 꿋꿋하게 친구들과 함께 이겨내어 살아갔던 개구리 왕눈이의 캐릭터 스토리를 모티브로 하여 개구리와 폭언의 비를 통해 사회에서 상처받은 사람들을 위해 공감과 위로를 전하는 것을 목표로 하였으며, 서로의 힘듦과 아픔을 공감할 수 있는 전시회가 되고자 하였다.",
       "solutions": "사회인을 의미하는 개구리를 이번 전시 작품의 주 매개체로 하여, 폭언의 비를 맞고 슬퍼하고 있는 개구리를 관객이 손으로 손 우산 모양을 만들어 보호할 수 있도록 제작하였다. 이에 따라서 슬퍼하는 개구리를 구하고 개구리를 구함으로써 얻는 공감과 위로를 경험하게 하도록 제작하였다."
+    },
+    {
+      "year": "2026",
+      "name": "designmodu",
+      "type": "Contents",
+      "cover": [
+        {
+          "type": "image",
+          "src": "/images/uploads/group-1000004398.png"
+        }
+      ],
+      "client": "자체 프로젝트",
+      "role": "Project manager, Contents Designer, UIUX, ",
+      "gallery": [
+        {
+          "type": "images",
+          "size": "auto",
+          "ratio": "original",
+          "srcs": [
+            "/images/uploads/74.jpg",
+            "/images/uploads/75.jpg",
+            "/images/uploads/76.jpg",
+            "/images/uploads/77.jpg",
+            "/images/uploads/78.jpg",
+            "/images/uploads/79.jpg",
+            "/images/uploads/80.jpg",
+            "/images/uploads/81.jpg",
+            "/images/uploads/82.jpg",
+            "/images/uploads/66.jpg",
+            "/images/uploads/67.jpg",
+            "/images/uploads/68.jpg",
+            "/images/uploads/69.jpg",
+            "/images/uploads/70.jpg",
+            "/images/uploads/71.jpg",
+            "/images/uploads/72.jpg",
+            "/images/uploads/73.jpg",
+            "/images/uploads/57.jpg",
+            "/images/uploads/58.jpg",
+            "/images/uploads/59.jpg",
+            "/images/uploads/60.jpg",
+            "/images/uploads/61.jpg",
+            "/images/uploads/62.jpg",
+            "/images/uploads/63.jpg",
+            "/images/uploads/64.jpg",
+            "/images/uploads/45.jpg",
+            "/images/uploads/46.jpg",
+            "/images/uploads/47.jpg",
+            "/images/uploads/48.jpg",
+            "/images/uploads/49.jpg",
+            "/images/uploads/50.jpg",
+            "/images/uploads/51.jpg",
+            "/images/uploads/52.jpg",
+            "/images/uploads/53.jpg",
+            "/images/uploads/54.jpg",
+            "/images/uploads/55.jpg",
+            "/images/uploads/56.jpg",
+            "/images/uploads/83.jpg",
+            "/images/uploads/84.jpg",
+            "/images/uploads/85.jpg",
+            "/images/uploads/86.jpg",
+            "/images/uploads/87.jpg",
+            "/images/uploads/88.jpg",
+            "/images/uploads/89.jpg",
+            "/images/uploads/90.jpg",
+            "/images/uploads/92.jpg",
+            "/images/uploads/101.jpg",
+            "/images/uploads/102.jpg",
+            "/images/uploads/103.jpg",
+            "/images/uploads/104.jpg",
+            "/images/uploads/105.jpg",
+            "/images/uploads/106.jpg",
+            "/images/uploads/107.jpg",
+            "/images/uploads/108.jpg",
+            "/images/uploads/109.jpg"
+          ]
+        }
+      ]
     }
   ]
 }
